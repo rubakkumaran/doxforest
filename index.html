@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DOXFOREST – free PDF, e-signature, image, video and audio tools</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M15%204h24l15%2015v37a4%204%200%200%201-4%204H15a4%204%200%200%201-4-4V8a4%204%200%200%201%204-4z%22%20fill%3D%22%231F7A4D%22/%3E%3Cpath%20d%3D%22M39%204v11a4%204%200%200%200%204%204h11z%22%20fill%3D%22%238FE0A8%22/%3E%3Cpath%20d%3D%22M32.5%2019L42%2030.5h-5L44%2040h-5l6%208.5H20L26%2040h-5l7-9.5h-5z%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2230.5%22%20y%3D%2248%22%20width%3D%224%22%20height%3D%226%22%20rx%3D%221%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0E3B2E">
+<link rel="canonical" href="https://doxforest.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://doxforest.com/">
+<meta property="og:title" content="DOXFOREST – free PDF, e-signature, image, video and audio tools">
+<meta property="og:description" content="Merge, compress and e-sign PDFs, digital signatures, image, video and audio tools. Free, and your files never leave your device.">
+<meta property="og:image" content="https://doxforest.com/doxforest-logo.png">
+<link rel="apple-touch-icon" href="/doxforest-icon.png">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script type="importmap">{"integrity":{"https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/legacy/build/pdf.min.mjs":"sha384-8Nzt4NtLKsO5Ksqwrdc+JzLh0297H8590bi0lcBPKcMRxReio/DNZsRsiBMZydqe"}}</script>
+<style>html.framed body{display:none}</style>
+<script>/* stop other sites from hiding this page inside theirs (clickjacking) */
+if (window.top !== window.self) { document.documentElement.className = 'framed'; try { window.top.location = window.location.href; } catch (e) {} }</script>
+<meta name="description" content="DOXFOREST: merge, split, compress and e-sign PDFs, digital signatures, request signatures. Resize, crop and remove image backgrounds. Compress and trim videos, convert audio to MP3, OCR, calculators and developer tools. Files stay on your device.">
+<style>
+:root{--ink:#12201a;--mut:#56655d;--bg:#f3f7f4;--line:#dfe7e2;--acc:#1F7A4D;--forest:#0E3B2E;--leaf:#8FE0A8;--r:14px}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+body.lock{overflow:hidden}
+a{color:var(--acc)}
+header.top{position:sticky;top:0;z-index:5;background:var(--forest);color:#fff;display:flex;align-items:center;gap:18px;padding:12px 20px}
+.brand{display:flex;align-items:center;gap:9px;font-size:20px;letter-spacing:.04em;color:#fff;text-decoration:none;flex:none}
+.brand svg{width:30px;height:30px}
+.brand b{font-weight:800}.brand span{font-weight:500;color:var(--leaf)}
+nav.cats{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.cats a{color:#c9cee0;text-decoration:none;font-weight:600;font-size:14px;padding:6px 10px;border-radius:8px;white-space:nowrap}
+nav.cats a:hover{background:#ffffff14;color:#fff}
+.hero{text-align:center;padding:44px 16px 10px}
+.hero h1{font-size:clamp(28px,5vw,44px);margin:0 0 8px;letter-spacing:-.03em;line-height:1.1}
+.hero p{color:var(--mut);margin:0 auto 22px;max-width:620px}
+.search input{width:min(560px,100%);padding:14px 20px;border-radius:999px;border:1px solid var(--line);font-size:16px;box-shadow:0 4px 18px #14161f0d}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:18px 0 8px;padding:0 12px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;font:inherit;font-weight:600;color:var(--mut)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+main{max-width:1200px;margin:0 auto;padding:0 16px 40px}
+.cat h2{font-size:20px;margin:30px 0 12px;display:flex;align-items:center;gap:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;cursor:pointer;text-align:left;transition:.15s;font:inherit;color:inherit}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 24px #14161f14;border-color:transparent}
+.badge{display:inline-grid;place-items:center;min-width:44px;height:44px;border-radius:12px;font-weight:800;font-size:12px;color:#fff;margin-bottom:10px;padding:0 6px}
+.card h3{margin:0 0 4px;font-size:16px}
+.card p{margin:0;color:var(--mut);font-size:13.5px}
+.empty{text-align:center;color:var(--mut);padding:40px}
+.promise{background:var(--forest);color:#e8ebf5;border-radius:18px;padding:26px;margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.promise b{color:var(--leaf);display:block;margin-bottom:4px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:20px}
+#panel{position:fixed;inset:0;background:#0b0d16b3;z-index:20;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:4vh 12px}
+#panel[hidden]{display:none}
+.sheet{background:#fff;border-radius:18px;width:min(840px,100%);padding:22px 22px 28px;position:relative;margin-bottom:4vh}
+.sheet h2{margin:0 0 2px;font-size:22px}
+.sheet .sub{color:var(--mut);margin:0 0 16px}
+.x{position:absolute;right:14px;top:12px;border:0;background:#eef0f5;width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px dashed #c9cfdc;border-radius:14px;padding:26px;cursor:pointer;text-align:center;background:#fafbfe;gap:2px}
+.drop b{font-size:16px}.drop span{color:var(--mut);font-size:13px}
+.drop.over{border-color:var(--acc);background:#ebf7ef}
+.btn{display:inline-block;background:var(--acc);color:#fff;border:0;border-radius:10px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn:disabled{opacity:.5;cursor:wait}
+.btn.ghost{background:#eef0f5;color:var(--ink)}
+.btn.sm{padding:6px 11px;font-size:13px}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0;align-items:flex-end}
+.row label{display:flex;flex-direction:column;font-size:13px;color:var(--mut);gap:4px;font-weight:600}
+.row label.inl{flex-direction:row;align-items:center;gap:6px}
+input,select,textarea{font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);max-width:100%}
+input[type=checkbox],input[type=radio]{padding:0}
+input[type=range]{padding:0}
+input[type=number]{width:120px}
+textarea{width:100%;min-height:170px;resize:vertical}
+.hint{color:var(--mut);font-size:13px;margin:6px 0}
+.out{margin-top:16px}
+.res{background:#eef8f1;border:1px solid #bfe3cb;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.err{background:#fff1f0;border:1px solid #ffccc7;color:#a8071a;padding:12px;border-radius:12px}
+.busy{display:flex;gap:10px;align-items:center;color:var(--mut)}
+.busy i{width:18px;height:18px;border:3px solid #cfd5e1;border-top-color:var(--acc);border-radius:50%;animation:sp 1s linear infinite;flex:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+.prev{max-width:100%;max-height:420px;border-radius:10px}
+.chk{background:repeating-conic-gradient(#e9ecf2 0 25%,#fff 0 50%) 0 0/20px 20px}
+.stage{margin:10px 0;position:relative}
+.stage canvas{max-width:100%;touch-action:none;border-radius:10px;cursor:crosshair;display:block;border:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:12px 0}
+.stat{background:#f5f6fa;border-radius:12px;padding:12px}
+.stat b{display:block;font-size:22px}
+.stat span{color:var(--mut);font-size:13px}
+ol.list{padding:0;margin:12px 0;list-style:none;counter-reset:n}
+ol.list li{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;counter-increment:n}
+ol.list li:before{content:counter(n);font-weight:700;color:var(--mut);width:20px}
+ol.list li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ol.list li small{color:var(--mut)}
+ol.list button{border:0;background:#eef0f5;border-radius:6px;cursor:pointer;width:28px;height:28px}
+.pad{width:100%;border:1px solid var(--line);border-radius:10px;touch-action:none;background:#fff;cursor:crosshair;display:block}
+.tabs{display:flex;gap:6px;margin:8px 0}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit;font-weight:600}
+.tabs button.on{background:var(--ink);color:#fff}
+.big{font-size:28px;font-weight:800;margin:8px 0}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.pw{font-family:ui-monospace,Menlo,monospace;font-size:20px;word-break:break-all;background:#f5f6fa;padding:12px;border-radius:10px;width:100%}
+.wave{width:100%;height:120px;background:var(--forest);border-radius:10px;cursor:crosshair;touch-action:none;display:block}
+.sigbox{position:absolute;pointer-events:none;outline:2px dashed var(--acc)}
+.fbox{position:absolute;border:2px solid;border-radius:6px;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer;text-transform:capitalize;overflow:hidden;white-space:nowrap}
+#acct{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none}
+#acct img{width:30px;height:30px;border-radius:50%}
+#acct .nm{font-size:14px;color:#c9cee0;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hbtn{background:#fff;color:#101321;border:0;border-radius:999px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer;font-size:14px}
+.hbtn.dark{background:#ffffff1a;color:#fff}
+#auth{position:fixed;inset:0;background:#0b0d16c0;z-index:40;display:flex;align-items:center;justify-content:center;padding:16px}
+#auth[hidden]{display:none}
+#auth .sheet{width:min(420px,100%);text-align:center;padding:30px 24px}
+#gbtn{display:flex;justify-content:center;min-height:44px}
+.gwrap{position:relative;margin:14px 0 10px}
+.gwrap .cover[hidden]{display:none}
+.gwrap .cover{position:absolute;inset:0;background:#ffffffcc;display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--mut);cursor:not-allowed;border-radius:10px}
+.consent{text-align:left;background:#f5f6fa;border-radius:12px;padding:12px 14px;margin:16px 0 4px;display:flex;flex-direction:column;gap:10px}
+.consent label{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4;cursor:pointer}
+.consent input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:var(--acc)}
+.lockhint{font-size:13px;color:var(--mut)}
+.adwrap{margin:28px 0;min-height:0;text-align:center}
+.adwrap small{display:block;color:#9aa1b2;font-size:11px;margin-bottom:4px}
+.doc h3{margin:18px 0 6px}.doc p,.doc li{color:#333a4a}
+/* ---------- responsive ---------- */
+img,video,canvas{max-width:100%}
+@media (max-width:900px){nav.cats{display:none}}
+@media (max-width:640px){
+  body{font-size:15px}
+  header.top{padding:10px 14px;gap:10px}
+  .brand{font-size:17px}.brand svg{width:26px;height:26px}
+  #acct .nm{display:none}
+  .hbtn{padding:6px 12px;font-size:13px}
+  .hero{padding:28px 14px 6px}
+  .hero p{font-size:14px}
+  .search input{padding:12px 16px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:0 14px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .chip{flex:none}
+  main{padding:0 12px 30px}
+  .cat h2{font-size:17px;margin:22px 0 10px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .card{padding:14px}
+  .card h3{font-size:14.5px}.card p{font-size:12.5px}
+  .badge{min-width:38px;height:38px;font-size:11px;border-radius:10px}
+  .promise{padding:20px;gap:14px}
+  #panel{padding:0;align-items:stretch}
+  .sheet{border-radius:0;min-height:100%;margin:0;padding:18px 14px 30px;width:100%}
+  .sheet h2{font-size:19px;padding-right:44px}
+  .row{gap:10px}
+  .row label:not(.inl){flex:1 1 140px;min-width:0}
+  .row label:not(.inl) input:not([type=checkbox]):not([type=radio]),.row label select{width:100%}
+  input[type=number]{width:100%}
+  .btn{padding:12px 16px}
+  .tabs{overflow-x:auto}
+  .tabs button{flex:none}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .big{font-size:22px}
+  .drop{padding:22px 14px}
+  #auth .sheet{min-height:0;border-radius:18px}
+  ol.list li small{display:none}
+}
+@media (max-width:360px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#" id="brand" aria-label="DOXFOREST home"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M15 4h24l15 15v37a4 4 0 0 1-4 4H15a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4z" fill="#1F7A4D"/><path d="M39 4v11a4 4 0 0 0 4 4h11z" fill="#8FE0A8"/><path d="M32.5 19L42 30.5h-5L44 40h-5l6 8.5H20L26 40h-5l7-9.5h-5z" fill="#fff"/><rect x="30.5" y="48" width="4" height="6" rx="1" fill="#fff"/></svg><span style="color:#fff"><b>DOX</b><span>FOREST</span></span></a>
+  <nav class="cats" id="nav"></nav>
+  <div id="acct"></div>
+</header>
+
+<div class="hero">
+  <h1>Every document tool you need, <span style="color:var(--acc)">in one forest</span></h1>
+  <p>PDF, e-signature, digital signature, image, video, audio, text, developer and AI tools. Free to use. Your files are processed inside your browser and never uploaded.</p>
+  <div class="search"><input id="q" type="search" placeholder="Search tools… e.g. merge, crop, mp3, json" aria-label="Search tools"></div>
+  <div class="chips" id="chips"></div>
+</div>
+
+<main>
+  <div id="list"></div>
+  <div class="promise">
+    <div><b>Private by design</b>Files are processed on your own device. Nothing is uploaded or stored.</div>
+    <div><b>Try first, sign in to save</b>Use every tool freely. A free Google sign-in is only needed to download. No watermark.</div>
+    <div><b>We never sell your data</b>No email lists sold, ever.</div>
+    <div><b>Works everywhere</b>Mac, Windows, Android and iPhone, in any modern browser.</div>
+  </div>
+  <div class="adwrap" data-ad></div>
+</main>
+<footer><span id="foot"></span></footer>
+
+<div id="auth" hidden>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <button class="x" id="aclose" aria-label="Close">✕</button>
+    <h2>Sign in to download</h2>
+    <p class="sub" style="margin:6px 0 0">Your file is ready. Sign in with Google (free) and the download starts right away.</p>
+    <div class="consent">
+      <label><input type="checkbox" id="c-terms"> <span>I agree to the <a href="#terms">Terms of Use</a> and <a href="#privacy">Privacy Policy</a>. <b>(required)</b></span></label>
+      <label><input type="checkbox" id="c-mkt"> <span>Yes, send me occasional emails about new tools and offers. I can unsubscribe any time. (optional)</span></label>
+    </div>
+    <div class="gwrap"><div id="gbtn"></div><div class="cover" id="gcover">Tick the first box to continue</div></div>
+    <p id="authmsg" class="err" hidden></p>
+    <p class="lockhint">We only get your name, email and profile photo from Google. Your files still never leave your device. We never sell your email.</p>
+  </div>
+</div>
+
+<div id="panel" hidden>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <button class="x" id="close" aria-label="Close">✕</button>
+    <h2 id="ptitle"></h2>
+    <p class="sub" id="pdesc"></p>
+    <div id="pbody"></div>
+    <div class="adwrap" data-ad></div>
+  </div>
+</div>
+
+<script>
+/* ========================= SETTINGS (change these) ========================= */
+const SITE = {
+  name: 'DOXFOREST',
+  support: 'service@doxforest.com',
+  // Optional: your own server URL for AI writing. It receives POST {prompt} and returns {text}.
+  // Keep your Anthropic key on the server. Leave empty to let visitors paste their own key.
+  aiEndpoint: '',
+  aiModel: 'claude-haiku-5-5',
+
+  // ---- Google sign-in (needed to download files) ----
+  // Google Cloud Console > APIs & Services > Credentials > OAuth client ID (Web).
+  // Empty = sign-in turned off and anyone can download (handy while testing).
+  googleClientId: '',
+  // Optional: save sign-ups in Supabase (Authentication > Providers > Google).
+  // Empty = sign-in still works, but you will not have a list of users.
+  supabaseUrl: '',
+  supabaseAnonKey: '',
+
+  // ---- Google AdSense (empty = no ads) ----
+  adsenseClient: '',   // e.g. 'ca-pub-1234567890123456'
+  adsenseSlot: '',     // number of one "Display ad" unit
+
+  owner: 'Rubakkumaran Mylainathan',
+  updated: '14 December 2026'
+};
+
+/* ========================= LIBRARIES (loaded only when needed) ========================= */
+const CDN = {
+  pdflib: 'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js',
+  pdfjs: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/legacy/build/pdf.min.mjs',
+  pdfjsWorker: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/legacy/build/pdf.worker.min.mjs',
+  zip: 'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js',
+  lame: 'https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js',
+  tess: 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js',
+  bg: 'https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.4.5/+esm',
+  gsi: 'https://accounts.google.com/gsi/client',
+  supabase: 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js',
+  forge: 'https://cdn.jsdelivr.net/npm/node-forge@1.4.5/dist/forge.min.js'
+};
+// Fingerprints (Subresource Integrity): the browser refuses a library if its code was changed.
+const SRI = {
+  [CDN.pdflib]: 'sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI',
+  [CDN.zip]: 'sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG',
+  [CDN.lame]: 'sha384-xuasJXVcyv3hZq0eYpelEkBC8l4yufatZXDsKuyCU2rqfhDCb+ftuE/mSfZAteiK',
+  [CDN.tess]: 'sha384-GJqSu7vueQ9qN0E9yLPb3Wtpd7OrgK8KmYzC8T1IysG1bcvxvIO4qtYR/D3A991F',
+  [CDN.forge]: 'sha384-j3T6ViyQgBKi+6ulkItuaAgibuUn49K8np6fG2FYut60bl6mkwvnUd5fi5+ra3FQ',
+  [CDN.supabase]: 'sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV'
+};
+const loaded = {};
+function loadScript(src){
+  if (loaded[src]) return loaded[src];
+  return loaded[src] = new Promise((res, rej) => {
+    const s = document.createElement('script'); s.src = src; if (SRI[src]){ s.integrity = SRI[src]; s.crossOrigin = 'anonymous'; } s.referrerPolicy = 'no-referrer'; s.onload = res;
+    s.onerror = () => { delete loaded[src]; rej(new Error('Could not load a needed library. Check your internet connection.')); };
+    document.head.appendChild(s);
+  });
+}
+const lib = {
+  pdf: () => loadScript(CDN.pdflib),
+  pdfjs: async () => { if (!window.pdfjsLib){ try { window.pdfjsLib = await import(CDN.pdfjs); } catch (e) { throw new Error('Could not load the PDF reader. Check your internet connection.'); } pdfjsLib.GlobalWorkerOptions.workerSrc = CDN.pdfjsWorker; } },
+  zip: () => loadScript(CDN.zip),
+  lame: () => loadScript(CDN.lame),
+  tess: () => loadScript(CDN.tess),
+  forge: () => loadScript(CDN.forge)
+};
+
+/* ========================= HELPERS ========================= */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const h = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+const size = n => n < 1024 ? n + ' B' : n < 1048576 ? (n/1024).toFixed(1) + ' KB' : (n/1048576).toFixed(2) + ' MB';
+const base = n => n.replace(/\.[^.]+$/, '');
+const need = (x, m) => { if (!x || (Array.isArray(x) && !x.length)) throw new Error(m || 'Please choose a file first.'); };
+const tick = () => new Promise(r => setTimeout(r));
+const PDFA = '.pdf,application/pdf';
+
+function ui(b, html){ b.insertAdjacentHTML('beforeend', html); return n => b.querySelector(`[name="${n}"]`); }
+
+function drop(accept, multiple, label){
+  const z = h(`<label class="drop"><input type="file" ${multiple ? 'multiple' : ''} accept="${accept}" hidden><b>${label}</b><span>or drop ${multiple ? 'files' : 'a file'} here</span></label>`);
+  const inp = z.querySelector('input');
+  z.addEventListener('dragover', e => { e.preventDefault(); z.classList.add('over'); });
+  z.addEventListener('dragleave', () => z.classList.remove('over'));
+  z.addEventListener('drop', e => { e.preventDefault(); z.classList.remove('over'); z.onfiles && z.onfiles([...e.dataTransfer.files]); });
+  inp.addEventListener('change', () => { z.onfiles && z.onfiles([...inp.files]); inp.value = ''; });
+  return z;
+}
+function pick(b, accept, label, onFile){
+  const z = drop(accept, false, label); b.append(z);
+  z.onfiles = fs => { if (!fs[0]) return; z.querySelector('b').textContent = fs[0].name; z.querySelector('span').textContent = size(fs[0].size) + ' · click to change'; onFile(fs[0]); };
+  return z;
+}
+async function run(out, fn, btn){
+  out.innerHTML = '<div class="busy"><i></i><span>Working…</span></div>';
+  const say = t => { const s = out.querySelector('.busy span'); if (s) s.textContent = t; };
+  if (btn) btn.disabled = true;
+  try { await fn(say); }
+  catch (e) { console.error(e); out.innerHTML = `<div class="err">${esc(e.message || e)}</div>`; }
+  finally { if (btn) btn.disabled = false; }
+}
+function result(out, blob, name, note = ''){
+  const url = URL.createObjectURL(blob), t = blob.type;
+  out.innerHTML = '';
+  out.append(h(`<div class="res"><div><b>Done</b> · ${esc(name)} · ${size(blob.size)} ${note}</div>
+    ${t.startsWith('image/') ? `<img src="${url}" class="prev chk" alt="Result">` : ''}
+    ${t.startsWith('video/') ? `<video src="${url}" controls class="prev"></video>` : ''}
+    ${t.startsWith('audio/') ? `<audio src="${url}" controls></audio>` : ''}
+    <a class="btn" href="${url}" download="${esc(name)}">Download</a>${lockNote()}</div>`));
+}
+async function giveMany(out, items, zipName){
+  if (items.length === 1) return result(out, items[0].blob, items[0].name);
+  await lib.zip(); const z = new JSZip();
+  items.forEach(i => z.file(i.name, i.blob));
+  result(out, await z.generateAsync({type: 'blob'}), zipName, `· ${items.length} files in a zip`);
+}
+function textResult(out, text, name){
+  out.innerHTML = '';
+  const box = h(`<div class="res" style="align-items:stretch"><textarea class="mono" readonly></textarea><div style="display:flex;gap:8px"><button class="btn sm">Copy</button><button class="btn ghost sm" data-dl>Download .txt</button></div>${lockNote()}</div>`);
+  box.querySelector('textarea').value = text;
+  const [c, d] = box.querySelectorAll('button');
+  c.onclick = () => copy(text, c);
+  d.onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type:'text/plain'})); a.download = name; a.click(); };
+  out.append(box);
+}
+function copy(text, btn){
+  navigator.clipboard.writeText(text).then(() => { if (btn){ const o = btn.textContent; btn.textContent = 'Copied!'; setTimeout(() => btn.textContent = o, 1200); } });
+}
+function loadImg(file){
+  return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('This image type cannot be opened in this browser. Try JPG, PNG or WebP.')); i.src = URL.createObjectURL(file); });
+}
+const canvasBlob = (c, type, q) => new Promise(r => c.toBlob(r, type, q));
+const extOf = t => ({'image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[t] || 'png');
+function parseRanges(s, max){
+  const out = s.split(',').map(x => x.trim()).filter(Boolean).map(p => {
+    const [x, y] = p.split('-').map(n => parseInt(n, 10));
+    let a = x, b = isNaN(y) ? a : y; if (p.endsWith('-')) b = max;
+    if (!(a >= 1 && b >= a && b <= max)) throw new Error(`"${p}" is not a valid page range (this PDF has ${max} pages).`);
+    return [a, b];
+  });
+  if (!out.length) throw new Error('Please type the pages, for example 1-3, 5');
+  return out;
+}
+async function openPdf(file){ await lib.pdfjs(); return pdfjsLib.getDocument({data: new Uint8Array(await file.arrayBuffer()), isEvalSupported: false, enableXfa: false}).promise; }
+async function renderPage(doc, n, scale){
+  const p = await doc.getPage(n), vp = p.getViewport({scale}), v1 = p.getViewport({scale: 1});
+  const c = document.createElement('canvas'); c.width = Math.ceil(vp.width); c.height = Math.ceil(vp.height);
+  const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+  await p.render({canvasContext: x, viewport: vp}).promise;
+  return {c, w: v1.width, h: v1.height};
+}
+async function loadPdfLib(file){ await lib.pdf(); return PDFLib.PDFDocument.load(await file.arrayBuffer(), {ignoreEncryption: true}); }
+const pdfBlob = bytes => new Blob([bytes], {type: 'application/pdf'});
+
+function trimCanvas(c){
+  const x = c.getContext('2d'), d = x.getImageData(0, 0, c.width, c.height).data; let a = c.width, b = c.height, r = 0, t = 0;
+  for (let y = 0; y < c.height; y++) for (let xx = 0; xx < c.width; xx++) if (d[(y * c.width + xx) * 4 + 3] > 10){ if (xx < a) a = xx; if (y < b) b = y; if (xx > r) r = xx; if (y > t) t = y; }
+  if (r <= a) return c; const o = document.createElement('canvas'); o.width = r - a + 8; o.height = t - b + 8; o.getContext('2d').drawImage(c, a - 4, b - 4, o.width, o.height, 0, 0, o.width, o.height); return o;
+}
+function typedSig(text, px = 90){
+  const c = document.createElement('canvas'); c.width = Math.max(200, text.length * px * .6 + 60); c.height = px * 2; const x = c.getContext('2d');
+  x.fillStyle = '#111'; x.font = `italic ${px}px "Brush Script MT","Segoe Script","Lucida Handwriting",cursive`; x.textBaseline = 'middle'; x.fillText(text, 20, px);
+  const o = trimCanvas(c); o.dataset.typed = '1'; return o;
+}
+/* ---------- audio / video helpers ---------- */
+async function decodeAudio(file){
+  const AC = window.AudioContext || window.webkitAudioContext; const ac = new AC();
+  try { return await ac.decodeAudioData(await file.arrayBuffer()); }
+  catch (e) { throw new Error('Could not read the sound in this file. Try MP3, WAV, M4A or MP4.'); }
+  finally { ac.close(); }
+}
+function f2i(f){ const o = new Int16Array(f.length); for (let i = 0; i < f.length; i++){ const s = Math.max(-1, Math.min(1, f[i])); o[i] = s < 0 ? s * 0x8000 : s * 0x7FFF; } return o; }
+async function toMp3(buf, kbps, mono, say){
+  await lib.lame();
+  const ch = (!mono && buf.numberOfChannels > 1) ? 2 : 1;
+  const enc = new lamejs.Mp3Encoder(ch, buf.sampleRate, kbps);
+  const L = f2i(buf.getChannelData(0)), R = ch > 1 ? f2i(buf.getChannelData(1)) : null;
+  const parts = [], B = 1152;
+  for (let i = 0; i < L.length; i += B){
+    const d = ch > 1 ? enc.encodeBuffer(L.subarray(i, i + B), R.subarray(i, i + B)) : enc.encodeBuffer(L.subarray(i, i + B));
+    if (d.length) parts.push(new Uint8Array(d));
+    if (i % (B * 300) === 0){ say && say(`Making MP3… ${Math.round(i / L.length * 100)}%`); await tick(); }
+  }
+  const f = enc.flush(); if (f.length) parts.push(new Uint8Array(f));
+  return new Blob(parts, {type: 'audio/mpeg'});
+}
+function toWav(buf){
+  const ch = buf.numberOfChannels, sr = buf.sampleRate, n = buf.length, bl = n * ch * 2;
+  const dv = new DataView(new ArrayBuffer(44 + bl)); let p = 0;
+  const s = t => { for (const c of t) dv.setUint8(p++, c.charCodeAt(0)); }, u32 = v => { dv.setUint32(p, v, true); p += 4; }, u16 = v => { dv.setUint16(p, v, true); p += 2; };
+  s('RIFF'); u32(36 + bl); s('WAVE'); s('fmt '); u32(16); u16(1); u16(ch); u32(sr); u32(sr * ch * 2); u16(ch * 2); u16(16); s('data'); u32(bl);
+  const data = []; for (let c = 0; c < ch; c++) data.push(buf.getChannelData(c));
+  for (let i = 0; i < n; i++) for (let c = 0; c < ch; c++){ const v = Math.max(-1, Math.min(1, data[c][i])); dv.setInt16(p, v < 0 ? v * 0x8000 : v * 0x7FFF, true); p += 2; }
+  return new Blob([dv.buffer], {type: 'audio/wav'});
+}
+function sliceAudio(buf, s, e, fadeIn, fadeOut){
+  const sr = buf.sampleRate, a = Math.floor(s * sr), b = Math.min(buf.length, Math.floor(e * sr)), len = Math.max(1, b - a);
+  const o = new AudioBuffer({length: len, numberOfChannels: buf.numberOfChannels, sampleRate: sr});
+  const fi = Math.min(len, sr * 2), fo = Math.min(len, sr * 2);
+  for (let c = 0; c < buf.numberOfChannels; c++){
+    const d = buf.getChannelData(c).slice(a, b);
+    if (fadeIn) for (let i = 0; i < fi; i++) d[i] *= i / fi;
+    if (fadeOut) for (let i = 0; i < fo; i++) d[len - 1 - i] *= i / fo;
+    o.copyToChannel(d, c);
+  }
+  return o;
+}
+const VID_TYPES = [['mp4','video/mp4;codecs=avc1,mp4a.40.2'],['mp4','video/mp4'],['webm','video/webm;codecs=vp9,opus'],['webm','video/webm;codecs=vp8,opus'],['webm','video/webm']];
+function vidMime(ext){
+  if (!window.MediaRecorder) return null;
+  const f = VID_TYPES.find(([e, m]) => (!ext || e === ext) && MediaRecorder.isTypeSupported(m));
+  return f ? f[1] : null;
+}
+function vidFormatOptions(){
+  return ['mp4','webm'].filter(e => vidMime(e)).map(e => `<option value="${e}">${e.toUpperCase()}</option>`).join('') || '<option value="">Not supported in this browser</option>';
+}
+async function processVideo(file, {start = 0, end = null, maxH = 0, vbps = 'auto', ext = 'mp4'}, say){
+  const mime = vidMime(ext) || vidMime(); if (!mime) throw new Error('This browser cannot record video. Please use Chrome, Edge, Firefox or Safari (latest).');
+  const v = document.createElement('video'); v.src = URL.createObjectURL(file); v.playsInline = true; v.preload = 'auto';
+  await new Promise((r, j) => { v.onloadedmetadata = r; v.onerror = () => j(new Error('This video cannot be played in this browser. Try an MP4 file.')); });
+  const dur = v.duration; end = Math.min(end == null || end === '' ? dur : +end, dur); start = +start || 0;
+  if (!(end > start)) throw new Error('The end time must be after the start time.');
+  let w = v.videoWidth, hh = v.videoHeight;
+  if (maxH && hh > maxH){ w = Math.round(w * maxH / hh / 2) * 2; hh = maxH; }
+  if (vbps === 'auto') vbps = Math.min(8e6, Math.max(1.5e6, file.size * 8 / dur));
+  const c = document.createElement('canvas'); c.width = w; c.height = hh; const x = c.getContext('2d');
+  x.drawImage(v, 0, 0, w, hh);
+  const stream = c.captureStream(30);
+  let ac = null;
+  try { ac = new (window.AudioContext || window.webkitAudioContext)(); const src = ac.createMediaElementSource(v), dest = ac.createMediaStreamDestination(); src.connect(dest); dest.stream.getAudioTracks().forEach(t => stream.addTrack(t)); await ac.resume(); } catch (e) { console.warn('No audio', e); }
+  const rec = new MediaRecorder(stream, {mimeType: mime, videoBitsPerSecond: vbps, audioBitsPerSecond: 128000});
+  const chunks = []; rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+  if (start > 0){ v.currentTime = start; await new Promise(r => v.onseeked = r); }
+  rec.start(500); await v.play();
+  await new Promise(r => {
+    const loop = () => {
+      x.drawImage(v, 0, 0, w, hh);
+      say(`Working… ${Math.min(100, Math.round((v.currentTime - start) / (end - start) * 100))}% · this runs at normal speed, keep this tab open`);
+      if (v.currentTime >= end || v.ended){ v.pause(); r(); } else requestAnimationFrame(loop);
+    };
+    loop();
+  });
+  await new Promise(r => { rec.onstop = r; rec.stop(); });
+  if (ac) ac.close(); URL.revokeObjectURL(v.src);
+  return {blob: new Blob(chunks, {type: mime.split(';')[0]}), ext: mime.includes('mp4') ? 'mp4' : 'webm'};
+}
+
+
+/* ---------- digital signature helpers (PKCS#7, works with .pfx/.p12 DSC) ---------- */
+const SIGLEN = 16384;
+const bin = u8 => { let s = ''; for (let i = 0; i < u8.length; i += 8192) s += String.fromCharCode.apply(null, u8.subarray(i, i + 8192)); return s; };
+const wa = t => String(t || '').replace(/[^\x20-\x7E -ÿ]/g, '?');
+const clip = (t, n = 34) => { t = wa(t); return t.length > n ? t.slice(0, n - 1) + '…'.replace('…', '.') : t; };
+async function loadP12(file, pass){
+  await lib.forge(); const der = bin(new Uint8Array(await file.arrayBuffer())); let p12;
+  try { p12 = forge.pkcs12.pkcs12FromAsn1(forge.asn1.fromDer(der), pass || ''); } catch (e) { throw new Error('Could not open the certificate file. Check the password.'); }
+  const O = forge.pki.oids, bags = t => (p12.getBags({bagType: t})[t] || []);
+  const kb = bags(O.pkcs8ShroudedKeyBag).concat(bags(O.keyBag)).find(b => b.key); if (!kb) throw new Error('No private key found in this certificate file.');
+  const key = kb.key, certs = bags(O.certBag).map(b => b.cert).filter(Boolean);
+  const cert = certs.find(c => c.publicKey && c.publicKey.n && key.n && c.publicKey.n.equals(key.n)) || certs[0];
+  if (!cert) throw new Error('No certificate found in this file.');
+  if (cert.validity.notAfter < new Date()) throw new Error('This certificate expired on ' + cert.validity.notAfter.toLocaleDateString() + '.');
+  return {key, cert, chain: certs.filter(c => c !== cert)};
+}
+async function selfCert(name, email, org, say){
+  await lib.forge(); say && say('Creating your secure key (takes a few seconds)…');
+  const kp = await new Promise((res, rej) => forge.pki.rsa.generateKeyPair({bits: 2048}, (e, k) => e ? rej(e) : res(k)));
+  const c = forge.pki.createCertificate(); c.publicKey = kp.publicKey; c.serialNumber = '01' + forge.util.bytesToHex(forge.random.getBytesSync(8));
+  c.validity.notBefore = new Date(); c.validity.notAfter = new Date(); c.validity.notAfter.setFullYear(c.validity.notAfter.getFullYear() + 3);
+  const at = [{name: 'commonName', value: wa(name)}, {name: 'organizationName', value: wa(org || 'Self-signed via DOXFOREST')}]; if (email) at.push({name: 'emailAddress', value: wa(email)});
+  c.setSubject(at); c.setIssuer(at); c.setExtensions([{name: 'basicConstraints', cA: false}, {name: 'keyUsage', digitalSignature: true, nonRepudiation: true}]);
+  c.sign(kp.privateKey, forge.md.sha256.create());
+  return {key: kp.privateKey, cert: c, chain: []};
+}
+const cnOf = (x, d) => { const f = x.getField('CN'); return f ? f.value : d; };
+async function digitalSign(pdfBytes, cred, opt = {}){
+  await lib.pdf(); await lib.forge();
+  const {PDFDocument, PDFName, PDFNumber, PDFHexString, PDFString, PDFArray, StandardFonts, rgb} = PDFLib;
+  const doc = await PDFDocument.load(pdfBytes, {ignoreEncryption: true}), pages = doc.getPages();
+  const pg = pages[opt.page === 'first' ? 0 : pages.length - 1], signer = cnOf(cred.cert.subject, opt.name || 'Signer');
+  let rect = [0, 0, 0, 0];
+  if (opt.visible && opt.visible !== 'none'){
+    const {width: W, height: H} = pg.getSize(), w = Math.min(240, W * .45), h = 60, x = opt.visible.includes('r') ? W - w - 28 : 28, y = opt.visible.includes('t') ? H - h - 28 : 28;
+    const f = await doc.embedFont(StandardFonts.Helvetica), fb = await doc.embedFont(StandardFonts.HelveticaBold), g = rgb(.05, .23, .18), m = rgb(.3, .36, .33);
+    pg.drawRectangle({x, y, width: w, height: h, borderColor: rgb(.12, .48, .3), borderWidth: 1, color: rgb(.95, .98, .96)});
+    pg.drawText('Digitally signed by', {x: x + 8, y: y + h - 14, size: 8, font: f, color: m});
+    pg.drawText(clip(signer), {x: x + 8, y: y + h - 28, size: 11, font: fb, color: g});
+    pg.drawText('Date: ' + new Date().toISOString().replace('T', ' ').slice(0, 19) + ' UTC', {x: x + 8, y: y + h - 41, size: 7.5, font: f, color: m});
+    if (opt.reason) pg.drawText('Reason: ' + clip(opt.reason, 44), {x: x + 8, y: y + 8, size: 7.5, font: f, color: m});
+    rect = [x, y, x + w, y + h];
+  }
+  const br = PDFArray.withContext(doc.context); br.push(PDFNumber.of(0)); for (let i = 0; i < 3; i++) br.push(PDFName.of('**********'));
+  const sig = doc.context.obj({Type: 'Sig', Filter: 'Adobe.PPKLite', SubFilter: 'adbe.pkcs7.detached', ByteRange: br, Contents: PDFHexString.of('0'.repeat(SIGLEN * 2)),
+    Reason: PDFString.of(wa(opt.reason || '')), M: PDFString.fromDate(new Date()), Name: PDFString.of(wa(signer)), Location: PDFString.of(wa(opt.location || ''))});
+  const sigRef = doc.context.register(sig);
+  const wRef = doc.context.register(doc.context.obj({Type: 'Annot', Subtype: 'Widget', FT: 'Sig', Rect: rect, V: sigRef, T: PDFString.of('Signature' + Date.now()), F: 4, P: pg.ref}));
+  pg.node.addAnnot(wRef);
+  const af = doc.catalog.getOrCreateAcroForm(); af.addField(wRef); af.dict.set(PDFName.of('SigFlags'), PDFNumber.of(3));
+  const bytes = await doc.save({useObjectStreams: false}), s = bin(bytes);
+  const m = /\/ByteRange\s*\[\s*0\s+\/\*{10}\s+\/\*{10}\s+\/\*{10}\s*\]/.exec(s), ph = '<' + '0'.repeat(SIGLEN * 2) + '>', cs = s.indexOf(ph), ce = cs + ph.length;
+  if (!m || cs < 0) throw new Error('Could not prepare this PDF for signing.');
+  let rep = `/ByteRange [0 ${cs} ${ce} ${bytes.length - ce}]`; if (rep.length > m[0].length) throw new Error('This PDF is too large to sign here.'); rep = rep.padEnd(m[0].length, ' ');
+  const out = new Uint8Array(bytes); for (let i = 0; i < rep.length; i++) out[m.index + i] = rep.charCodeAt(i);
+  const p7 = forge.pkcs7.createSignedData(); p7.content = forge.util.createBuffer(bin(out.subarray(0, cs)) + bin(out.subarray(ce)));
+  p7.addCertificate(cred.cert); cred.chain.forEach(c => p7.addCertificate(c));
+  p7.addSigner({key: cred.key, certificate: cred.cert, digestAlgorithm: forge.pki.oids.sha256, authenticatedAttributes: [{type: forge.pki.oids.contentType, value: forge.pki.oids.data}, {type: forge.pki.oids.messageDigest}, {type: forge.pki.oids.signingTime, value: new Date()}]});
+  p7.sign({detached: true});
+  const hex = forge.util.bytesToHex(forge.asn1.toDer(p7.toAsn1()).getBytes()); if (hex.length > SIGLEN * 2) throw new Error('Signature too large.');
+  for (let i = 0; i < hex.length; i++) out[cs + 1 + i] = hex.charCodeAt(i);
+  return out;
+}
+async function verifySigs(u8){
+  await lib.forge(); const s = bin(u8), re = /\/ByteRange\s*\[\s*(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s*\]/g, A = forge.asn1, O = forge.pki.oids, res = []; let m;
+  while ((m = re.exec(s))){
+    const [a, b, c, d] = m.slice(1).map(Number), r = {ok: false};
+    try {
+      const hex = s.slice(a + b + 1, c - 1).replace(/[^0-9a-fA-F]/g, '').replace(/(00)+$/, '');
+      const p7 = forge.pkcs7.messageFromAsn1(A.fromDer(forge.util.hexToBytes(hex), {parseAllBytes: false})), si = p7.rawCapture.signerInfos[0].value;
+      const attrs = si.find(x => x.tagClass === A.Class.CONTEXT_SPECIFIC && x.type === 0), sigVal = si.filter(x => x.tagClass === A.Class.UNIVERSAL && x.type === A.Type.OCTETSTRING).pop().value;
+      const mdName = {[O.sha1]: 'sha1', [O.sha256]: 'sha256', [O.sha384]: 'sha384', [O.sha512]: 'sha512'}[A.derToOid(si[2].value[0].value)] || 'sha256';
+      const md = forge.md[mdName].create(); md.update(s.slice(a, a + b) + s.slice(c, c + d));
+      let want = null, when = null;
+      attrs.value.forEach(at => { const oid = A.derToOid(at.value[0].value), v = at.value[1].value[0]; if (oid === O.messageDigest) want = v.value; if (oid === O.signingTime) when = v.type === A.Type.UTCTIME ? A.utcTimeToDate(v.value) : A.generalizedTimeToDate(v.value); });
+      r.intact = want === md.digest().bytes();
+      const set = A.toDer(A.create(A.Class.UNIVERSAL, A.Type.SET, true, attrs.value)).getBytes();
+      const cert = p7.certificates.find(ct => { try { const h = forge.md[mdName].create(); h.update(set); return ct.publicKey.verify(h.digest().bytes(), sigVal); } catch (e) { return false; } });
+      r.sigOk = !!cert; r.ok = r.intact && r.sigOk; r.when = when; r.whole = c + d === u8.length;
+      if (cert){ r.signer = cnOf(cert.subject, 'Unknown'); r.issuer = cnOf(cert.issuer, 'Unknown'); r.self = cert.subject.hash === cert.issuer.hash || r.signer === r.issuer; r.until = cert.validity.notAfter; }
+    } catch (e) { console.warn(e); r.error = 'Could not read this signature.'; }
+    res.push(r);
+  }
+  return res;
+}
+async function sha256Hex(u8){ try { return [...new Uint8Array(await crypto.subtle.digest('SHA-256', u8))].map(x => x.toString(16).padStart(2, '0')).join(''); } catch (e) { await lib.forge(); const m = forge.md.sha256.create(); m.update(bin(u8)); return m.digest().toHex(); } }
+
+/* ---------- AI helper ---------- */
+function getKey(){ try { localStorage.removeItem('doxforest_ai_key'); return sessionStorage.getItem('doxforest_ai_key') || ''; } catch (e) { return ''; } }
+async function askAI(prompt){
+  if (SITE.aiEndpoint){
+    const r = await fetch(SITE.aiEndpoint, {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({prompt})});
+    if (!r.ok) throw new Error('The AI server answered with an error (' + r.status + ').');
+    return (await r.json()).text;
+  }
+  const key = getKey();
+  if (!key) throw new Error('AI is not connected. Paste an Anthropic API key below (kept only until you close this tab).');
+  const r = await fetch('https://api.anthropic.com/v1/messages', {method: 'POST', headers: {'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true'},
+    body: JSON.stringify({model: SITE.aiModel, max_tokens: 2000, messages: [{role: 'user', content: prompt}]})});
+  const j = await r.json();
+  if (!r.ok) throw new Error((j.error && j.error.message) || 'AI request failed.');
+  return j.content.map(c => c.text || '').join('');
+}
+
+/* ========================= CATEGORIES ========================= */
+const CATS = [
+  ['pdf', 'PDF', '#c2410c'], ['sign', 'e-Sign', '#15803d'], ['img', 'Image', '#2563eb'], ['video', 'Video', '#7c3aed'], ['audio', 'Audio', '#db2777'],
+  ['text', 'Text', '#0891b2'], ['dev', 'Developer', '#334155'], ['calc', 'Calculators', '#16a34a'], ['ai', 'AI', '#0f8f7e']
+];
+const catColor = id => CATS.find(c => c[0] === id)[2];
+
+/* ========================= TOOLS ========================= */
+const TOOLS = [
+
+/* ----------------------------- PDF ----------------------------- */
+{id:'merge-pdf', cat:'pdf', tag:'MRG', name:'Merge PDF', desc:'Join several PDFs into one, in the order you want.', render(b){
+  let files = [];
+  const z = drop(PDFA, true, 'Choose PDF files'); b.append(z);
+  const q = ui(b, `<ol class="list" name="list"></ol><button class="btn" name="go">Merge PDFs</button><div class="out" name="out"></div>`);
+  const draw = () => { const l = q('list'); l.innerHTML = ''; files.forEach((f, i) => {
+    const li = h(`<li><span>${esc(f.name)}</span><small>${size(f.size)}</small><button data-a="up" title="Move up">↑</button><button data-a="down" title="Move down">↓</button><button data-a="del" title="Remove">✕</button></li>`);
+    li.onclick = e => { const a = e.target.dataset.a; if (!a) return;
+      if (a === 'up' && i > 0) [files[i-1], files[i]] = [files[i], files[i-1]];
+      if (a === 'down' && i < files.length - 1) [files[i+1], files[i]] = [files[i], files[i+1]];
+      if (a === 'del') files.splice(i, 1); draw(); };
+    l.append(li); }); };
+  z.onfiles = fs => { files.push(...fs.filter(f => /pdf$/i.test(f.name) || f.type === 'application/pdf')); draw(); };
+  q('go').onclick = () => run(q('out'), async say => {
+    if (files.length < 2) throw new Error('Please add at least 2 PDF files.');
+    await lib.pdf(); const doc = await PDFLib.PDFDocument.create();
+    for (const [i, f] of files.entries()){ say(`Adding file ${i+1} of ${files.length}…`); const src = await loadPdfLib(f); (await doc.copyPages(src, src.getPageIndices())).forEach(p => doc.addPage(p)); }
+    result(q('out'), pdfBlob(await doc.save()), 'merged.pdf');
+  }, q('go'));
+}},
+
+{id:'split-pdf', cat:'pdf', tag:'SPL', name:'Split PDF', desc:'Split by page ranges, into single pages, or pick pages.', render(b){
+  let file;
+  pick(b, PDFA, 'Choose a PDF', f => file = f);
+  const q = ui(b, `<div class="row"><label>How to split<select name="mode"><option value="ranges">Each range becomes a PDF</option><option value="each">Every page becomes a PDF</option><option value="pick">Selected pages into one PDF</option></select></label>
+    <label>Pages<input name="r" placeholder="1-3, 4-6, 7-" style="width:220px"></label></div>
+    <p class="hint">Example: <b>1-3, 5, 8-</b> (8- means page 8 to the end).</p><button class="btn" name="go">Split PDF</button><div class="out" name="out"></div>`);
+  q('go').onclick = () => run(q('out'), async say => {
+    need(file); const src = await loadPdfLib(file), n = src.getPageCount(), mode = q('mode').value;
+    const groups = mode === 'each' ? [...Array(n)].map((_, i) => [i+1, i+1]) : parseRanges(q('r').value, n);
+    const make = async idx => { const d = await PDFLib.PDFDocument.create(); (await d.copyPages(src, idx)).forEach(p => d.addPage(p)); return pdfBlob(await d.save()); };
+    if (mode === 'pick'){ const idx = groups.flatMap(([a, c]) => [...Array(c - a + 1)].map((_, i) => a - 1 + i)); return result(q('out'), await make(idx), base(file.name) + '-pages.pdf'); }
+    const items = [];
+    for (const [i, [a, c]] of groups.entries()){ say(`Making part ${i+1} of ${groups.length}…`); items.push({name: `${base(file.name)}-${a === c ? a : a + '-' + c}.pdf`, blob: await make([...Array(c - a + 1)].map((_, k) => a - 1 + k))}); }
+    await giveMany(q('out'), items, base(file.name) + '-split.zip');
+  }, q('go'));
+}},
+
+{id:'compress-pdf', cat:'pdf', tag:'CMP', name:'Compress PDF', desc:'Make a PDF file smaller for email and upload forms.', render(b){
+  let file;
+  pick(b, PDFA, 'Choose a PDF', f => file = f);
+  const q = ui(b, `<div class="row"><label>Strength<select name="lv"><option value="light">Light – keeps text selectable</option><option value="medium" selected>Medium – good balance</option><option value="strong">Strong – smallest file</option></select></label></div>
+    <p class="hint">Medium and Strong turn each page into an image, so text can no longer be selected.</p><button class="btn" name="go">Compress PDF</button><div class="out" name="out"></div>`);
+  q('go').onclick = () => run(q('out'), async say => {
+    need(file); const lv = q('lv').value; let bytes;
+    if (lv === 'light'){ const d = await loadPdfLib(file); bytes = await d.save({useObjectStreams: true}); }
+    else {
+      const [s, qq, maxPx] = lv === 'medium' ? [1.4, .6, 1600] : [1, .42, 1100];
+      const src = await openPdf(file); await lib.pdf(); const d = await PDFLib.PDFDocument.create();
+      for (let i = 1; i <= src.numPages; i++){
+        say(`Page ${i} of ${src.numPages}…`);
+        const pg = await src.getPage(i), v1 = pg.getViewport({scale: 1}), sc = Math.min(s, maxPx / Math.max(v1.width, v1.height));
+        const r = await renderPage(src, i, sc), im = await d.embedJpg(await (await canvasBlob(r.c, 'image/jpeg', qq)).arrayBuffer());
+        d.addPage([r.w, r.h]).drawImage(im, {x: 0, y: 0, width: r.w, height: r.h});
+      }
+      bytes = await d.save();
+    }
+    const blob = pdfBlob(bytes), pct = Math.round((1 - blob.size / file.size) * 100);
+    if (pct <= 0) throw new Error(lv === 'strong' ? 'This PDF is already as small as it can get.' : 'This level could not make it smaller. Try a stronger level.');
+    result(q('out'), blob, base(file.name) + '-compressed.pdf', `· <b>${pct}% smaller</b> (was ${size(file.size)})`);
+  }, q('go'));
+}},
+
+{id:'sign-pdf', cat:'sign', tag:'SGN', name:'Sign PDF yourself', desc:'Draw, type or upload your signature and place it on the page.', render(b){
+  let file, doc, pageN = 1, place = null, sigURL = null, sigAR = .3;
+  b.append(h('<h3 style="margin:4px 0">1. Your signature</h3>'));
+  const q = ui(b, `<div class="tabs" name="tabs"><button class="on" data-t="draw">Draw</button><button data-t="type">Type</button><button data-t="up">Upload</button></div>
+    <div name="t-draw"><canvas class="pad" name="pad" width="700" height="200"></canvas><div class="row"><label>Ink<select name="ink"><option value="#111">Black</option><option value="#1d3fbb">Blue</option></select></label><button class="btn ghost sm" name="clear">Clear</button></div></div>
+    <div name="t-type" hidden><div class="row"><label>Your name<input name="tname" placeholder="Your full name" style="width:280px"></label></div></div>
+    <div name="t-up" hidden><div class="row"><label>Signature image (PNG with clear background is best)<input type="file" name="sup" accept="image/*"></label></div></div>
+    <h3 style="margin:18px 0 6px">2. Your PDF</h3><div name="pdfslot"></div>
+    <div class="row"><label>Page<select name="pg"></select></label><label>Signature size<input type="range" name="sz" min="10" max="60" value="25"></label><label class="inl"><input type="checkbox" name="date"> Add today's date</label></div>
+    <p class="hint">Click on the page where the signature should go.</p>
+    <div class="stage" name="stage"></div>
+    <button class="btn" name="go">Sign and download</button><div class="out" name="out"></div>`);
+  let tab = 'draw';
+  q('tabs').onclick = e => { const t = e.target.dataset.t; if (!t) return; tab = t; q('tabs').querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.t === t)); ['draw','type','up'].forEach(k => q('t-' + k).hidden = k !== t); };
+  const pad = q('pad'), px = pad.getContext('2d'); let down = false, drawn = false;
+  px.lineWidth = 4; px.lineCap = px.lineJoin = 'round';
+  const pt = e => { const r = pad.getBoundingClientRect(); return [(e.clientX - r.left) * pad.width / r.width, (e.clientY - r.top) * pad.height / r.height]; };
+  pad.onpointerdown = e => { down = true; drawn = true; pad.setPointerCapture(e.pointerId); px.strokeStyle = q('ink').value; px.beginPath(); px.moveTo(...pt(e)); };
+  pad.onpointermove = e => { if (!down) return; px.lineTo(...pt(e)); px.stroke(); };
+  pad.onpointerup = () => down = false;
+  q('clear').onclick = () => { px.clearRect(0, 0, pad.width, pad.height); drawn = false; };
+  let upImg = null; q('sup').onchange = async () => { upImg = q('sup').files[0] ? await loadImg(q('sup').files[0]) : null; };
+  const trim = c => { const x = c.getContext('2d'), d = x.getImageData(0, 0, c.width, c.height).data; let a = c.width, bb = c.height, cc = 0, dd = 0;
+    for (let y = 0; y < c.height; y++) for (let xx = 0; xx < c.width; xx++) if (d[(y * c.width + xx) * 4 + 3] > 10){ a = Math.min(a, xx); bb = Math.min(bb, y); cc = Math.max(cc, xx); dd = Math.max(dd, y); }
+    if (cc <= a) return null; const o = document.createElement('canvas'); o.width = cc - a + 8; o.height = dd - bb + 8; o.getContext('2d').drawImage(c, a - 4, bb - 4, o.width, o.height, 0, 0, o.width, o.height); return o; };
+  const sigCanvas = () => {
+    if (tab === 'draw'){ if (!drawn) throw new Error('Please draw your signature first.'); return trim(pad); }
+    if (tab === 'type'){ const t = q('tname').value.trim(); if (!t) throw new Error('Please type your name.'); const c = document.createElement('canvas'); c.width = 900; c.height = 200; const x = c.getContext('2d'); x.fillStyle = q('ink').value; x.font = 'italic 90px "Brush Script MT","Segoe Script","Lucida Handwriting",cursive'; x.textBaseline = 'middle'; x.fillText(t, 20, 100); return trim(c); }
+    if (!upImg) throw new Error('Please upload your signature image.'); const c = document.createElement('canvas'); c.width = upImg.naturalWidth; c.height = upImg.naturalHeight; c.getContext('2d').drawImage(upImg, 0, 0); return c;
+  };
+  pick(q('pdfslot'), PDFA, 'Choose the PDF to sign', async f => { file = f; doc = await openPdf(f); q('pg').innerHTML = [...Array(doc.numPages)].map((_, i) => `<option>${i+1}</option>`).join(''); pageN = 1; show(); });
+  q('pg').onchange = () => { pageN = +q('pg').value; place = null; show(); };
+  q('sz').oninput = () => drawBox();
+  let view = null;
+  async function show(){ const r = await renderPage(doc, pageN, 1.5); view = r; q('stage').innerHTML = ''; r.c.style.width = '100%'; q('stage').append(r.c);
+    r.c.onclick = e => { const rc = r.c.getBoundingClientRect(); place = [(e.clientX - rc.left) / rc.width, (e.clientY - rc.top) / rc.height]; try { const sc = sigCanvas(); sigURL = sc.toDataURL(); sigAR = sc.height / sc.width; } catch (err) { sigURL = null; } drawBox(); }; }
+  function drawBox(){ const st = q('stage'), old = st.querySelector('.sigbox'); if (old) old.remove(); if (!place || !view) return;
+    const wPct = +q('sz').value; const box = h(`<div class="sigbox"></div>`); const cw = st.clientWidth;
+    let ar = sigAR; if (sigURL) box.style.background = `url(${sigURL}) center/contain no-repeat`;
+    const bw = cw * wPct / 100, bh = bw * ar; box.style.width = bw + 'px'; box.style.height = bh + 'px'; box.style.left = (place[0] * cw - bw / 2) + 'px'; box.style.top = (place[1] * view.c.clientHeight - bh / 2) + 'px'; st.append(box); }
+  q('go').onclick = () => run(q('out'), async () => {
+    need(file, 'Please choose the PDF to sign.'); if (!place) throw new Error('Click on the page to choose where the signature goes.');
+    const sc = sigCanvas(); if (!sc) throw new Error('Your signature is empty.');
+    const d = await loadPdfLib(file), page = d.getPage(pageN - 1), {width: W, height: H} = page.getSize();
+    const png = await d.embedPng(await (await canvasBlob(sc, 'image/png')).arrayBuffer());
+    const w = W * (+q('sz').value) / 100, hh = w * sc.height / sc.width, x = place[0] * W - w / 2, y = H - place[1] * H - hh / 2;
+    page.drawImage(png, {x, y, width: w, height: hh});
+    if (q('date').checked){ const f = await d.embedFont(PDFLib.StandardFonts.Helvetica); page.drawText(new Date().toLocaleDateString(), {x, y: y - 14, size: 10, font: f, color: PDFLib.rgb(.2, .2, .2)}); }
+    result(q('out'), pdfBlob(await d.save()), base(file.name) + '-signed.pdf');
+  }, q('go'));
+}},
+
+{id:'jpg-to-pdf', cat:'pdf', tag:'J→P', name:'Images to PDF', desc:'Turn JPG, PNG or WebP photos into one PDF.', render(b){
+  let files = [];
+  const z = drop('image/*', true, 'Choose images'); b.append(z);
+  const q = ui(b, `<ol class="list" name="list"></ol><div class="row"><label>Page size<select name="ps"><option value="fit">Same as image</option><option value="a4">A4</option><option value="letter">US Letter</option></select></label><label>Margin<select name="m"><option value="0">None</option><option value="20" selected>Small</option><option value="40">Big</option></select></label></div><button class="btn" name="go">Make PDF</button><div class="out" name="out"></div>`);
+  const draw = () => { q('list').innerHTML = files.map(f => `<li><span>${esc(f.name)}</span><small>${size(f.size)}</small></li>`).join(''); };
+  z.onfiles = fs => { files.push(...fs.filter(f => f.type.startsWith('image/'))); draw(); };
+  q('go').onclick = () => run(q('out'), async say => {
+    need(files, 'Please add images.'); await lib.pdf(); const d = await PDFLib.PDFDocument.create(), ps = q('ps').value, m = +q('m').value;
+    for (const [i, f] of files.entries()){
+      say(`Image ${i+1} of ${files.length}…`);
+      let im; if (f.type === 'image/jpeg') im = await d.embedJpg(await f.arrayBuffer());
+      else if (f.type === 'image/png') im = await d.embedPng(await f.arrayBuffer());
+      else { const img = await loadImg(f), c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0); im = await d.embedJpg(await (await canvasBlob(c, 'image/jpeg', .92)).arrayBuffer()); }
+      let [W, H] = ps === 'a4' ? [595.28, 841.89] : ps === 'letter' ? [612, 792] : [im.width + 2*m, im.height + 2*m];
+      if (ps !== 'fit' && im.width > im.height) [W, H] = [H, W];
+      const k = Math.min((W - 2*m) / im.width, (H - 2*m) / im.height), w = im.width * k, hh = im.height * k;
+      d.addPage([W, H]).drawImage(im, {x: (W - w) / 2, y: (H - hh) / 2, width: w, height: hh});
+    }
+    result(q('out'), pdfBlob(await d.save()), 'images.pdf');
+  }, q('go'));
+}},
+
+{id:'pdf-to-jpg', cat:'pdf', tag:'P→J', name:'PDF to images', desc:'Save every PDF page as a JPG or PNG picture.', render(b){
+  let file; pick(b, PDFA, 'Choose a PDF', f => file = f);
+  const q = ui(b, `<div class="row"><label>Format<select name="f"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select></label><label>Quality<select name="s"><option value="1.5">Normal</option><option value="2.5" selected>High</option><option value="4">Very high</option></select></label></div><button class="btn" name="go">Convert</button><div class="out" name="out"></div>`);
+  q('go').onclick = () => run(q('out'), async say => {
+    need(file); const d = await openPdf(file), t = q('f').value, items = [];
+    for (let i = 1; i <= d.numPages; i++){ say(`Page ${i} of ${d.numPages}…`); const r = await renderPage(d, i, +q('s').value); items.push({name: `${base(file.name)}-page-${i}.${extOf(t)}`, blob: await canvasBlob(r.c, t, .92)}); }
+    await giveMany(q('out'), items, base(file.name) + '-images.zip');
+  }, q('go'));
+}},
+
+{id:'rotate-pdf', cat:'pdf', tag:'ROT', name:'Rotate PDF', desc:'Turn all pages or some pages the right way up.', render(b){
+  let file; pick(b, PDFA, 'Choose a PDF', f => file = f);
+  const q = ui(b, `<div class="row"><label>Turn<select name="a"><option value="90">90° right</option><option value="270">90° left</option><option value="180">180°</option></select></label><label>Pages (empty = all)<input name="r" placeholder="e.g. 1, 3-4"></label></div><button class="btn" name="go">Rotate</button><div class="out" name="out"></div>`);
+  q('go').onclick = () => run(q('out'), async () => {
+    need(file); const d = await loadPdfLib(file), n = d.getPageCount(), a = +q('a').value;
+    const set = q('r').value.trim() ? new Set(parseRanges(q('r').value, n).flatMap(([x, y]) => [...Array(y - x + 1)].map((_, i) => x + i))) : null;
+    d.getPages().forEach((p, i) => { if (!set || set.has(i + 1)) p.setRotation(PDFLib.degrees((p.getRotation().angle + a) % 360)); });
+    result(q('out'), pdfBlob(await d.save()), base(file.name) + '-rotated.pdf');
+  }, q('go'));
+}},
+
+{id:'remove-pages', cat:'pdf', tag:'DEL', name:'Remove pages', desc:'Delete pages you do not need from a PDF.', render(b){
+  let file; pick(b, PDFA, 'Choose a PDF', f => file = f);
+  const q = ui(b, `<div class="row"><label>Pages to remove<input name="r" placeholder="e.g. 2, 5-7"></label></div><button class="btn" name="go">Remove pages</button><div class="out" name="out"></div>`);
+  q('go').onclick = () => run(q('out'), async () => {
+    need(file); const d = await loadPdfLib(file), n = d.getPageCount();
+    const del = [...new Set(parseRanges(q('r').value, n).flatMap(([x, y]) => [...Array(y - x + 1)].map((_, i) => x + i)))].sort((a, c) => c - a);
+    if (del.length >= n) throw new Error('You cannot remove every page.');
+    del.forEach(p => d.removePage(p - 1));
+    result(q('out'), pdfBlob(await d.save()), base(file.name) + '-edited.pdf', `· ${n - del.length} pages left`);
+  }, q('go'));
+}},
+
+{id:'watermark-pdf', cat:'pdf', tag:'WMK', name:'Watermark PDF', desc:'Stamp text like CONFIDENTIAL or DRAFT on every page.', render(b){
+  let file; pick(b, PDFA, 'Choose a PDF', f => file = f);
+  const q = ui(b, `<div class="row"><label>Text<input name="t" value="CONFIDENTIAL"></label><label>Size<input type="number" name="s" value="60"></label><label>See-through<input type="range" name="o" min="5" max="80" value="20"></label><label>Colour<input type="color" name="c" value="#c2410c"></label><label class="inl"><input type="checkbox" name="d" checked> Diagonal</label></div><button class="btn" name="go">Add watermark</button><div class="out" name="out"></div>`);
+  q('go').onclick = () => run(q('out'), async () => {
+    need(file); const d = await loadPdfLib(file), f = await d.embedFont(PDFLib.StandardFonts.HelveticaBold), t = q('t').value || 'DRAFT', s = +q('s').value || 60, hex = q('c').value;
+    const col = PDFLib.rgb(parseInt(hex.slice(1, 3), 16) / 255, parseInt(hex.slice(3, 5), 16) / 255, parseInt(hex.slice(5, 7), 16) / 255), ang = q('d').checked ? 45 : 0, tw = f.widthOfTextAtSize(t, s), rad = ang * Math.PI / 180;
+    d.getPages().forEach(p => { const {width: W, height: H} = p.getSize();
+      p.drawText(t, {x: W/2 - tw/2 * Math.cos(rad) + s/3 * Math.sin(rad), y: H/2 - tw/2 * Math.sin(rad) - s/3 * Math.cos(rad), size: s, font: f, color: col, opacity: +q('o').value / 100, rotate: PDFLib.degrees(ang)}); });
+    result(q('out'), pdfBlob(await d.save()), base(file.name) + '-watermarked.pdf');
+  }, q('go'));
+}},
+
+{id:'page-numbers', cat:'pdf', tag:'123', name:'Add page numbers', desc:'Put page numbers on every page of a PDF.', render(b){
+  let file; pick(b, PDFA, 'Choose a PDF', f => file = f);
+  const q = ui(b, `<div class="row"><label>Where<select name="p"><option value="bc">Bottom centre</option><option value="br">Bottom right</option><option value="bl">Bottom left</option><option value="tc">Top centre</option><option value="tr">Top right</option></select></label><label>Style<select name="f"><option value="{n}">1</option><option value="Page {n}">Page 1</option><option value="Page {n} of {t}">Page 1 of 9</option><option value="{n} / {t}">1 / 9</option></select></label><label>Start at<input type="number" name="st" value="1"></label><label>Size<input type="number" name="s" value="11"></label></div><button class="btn" name="go">Add numbers</button><div class="out" name="out"></div>`);
+  q('go').onclick = () => run(q('out'), async () => {
+    need(file); const d = await loadPdfLib(file), f = await d.embedFont(PDFLib.StandardFonts.Helvetica), pages = d.getPages(), pos = q('p').value, s = +q('s').value || 11, st = +q('st').value || 1;
+    pages.forEach((p, i) => { const {width: W, height: H} = p.getSize(), t = q('f').value.replace('{n}', i + st).replace('{t}', pages.length + st - 1), tw = f.widthOfTextAtSize(t, s);
+      const x = pos[1] === 'c' ? (W - tw) / 2 : pos[1] === 'r' ? W - tw - 30 : 30, y = pos[0] === 'b' ? 22 : H - 22 - s;
+      p.drawText(t, {x, y, size: s, font: f, color: PDFLib.rgb(.2, .2, .2)}); });
+    result(q('out'), pdfBlob(await d.save()), base(file.name) + '-numbered.pdf');
+  }, q('go'));
+}},
+
+/* ----------------------------- E-SIGN ----------------------------- */
+{id:'request-signatures', cat:'sign', tag:'✍︎', name:'Request signatures', desc:'Add signers, place fields, sign one by one, get a signed PDF with audit trail.', render(b){
+  let file, src, page = 1, fields = [], signers = [], cur = 0;
+  const COLORS = ['#1F7A4D', '#2563eb', '#c2410c', '#7c3aed', '#db2777', '#0891b2'];
+  const SZ = {signature: [.26, .065], initials: [.1, .05], date: [.18, .03], name: [.24, .03], text: [.26, .03]};
+  const q = ui(b, `<h3 style="margin:4px 0">1. Your PDF</h3><div name="slot"></div>
+    <h3 style="margin:18px 0 6px">2. Who needs to sign?</h3><div name="slist"></div>
+    <div class="row"><label>Name<input name="sn" placeholder="Full name"></label><label>Email<input name="se" type="email" placeholder="name@email.com"></label><button class="btn ghost" name="sadd">+ Add signer</button></div>
+    <h3 style="margin:18px 0 6px">3. Place the fields</h3>
+    <div class="row"><label>For signer<select name="fs"></select></label><label>Field<select name="ft"><option value="signature">Signature</option><option value="initials">Initials</option><option value="date">Date signed</option><option value="name">Full name</option><option value="text">Text box</option></select></label><label>Page<select name="pg"></select></label><span class="hint" name="fc"></span></div>
+    <p class="hint">Click on the page to add the field. Click a field to remove it.</p><div class="stage" name="stage"></div>
+    <div class="row"><button class="btn" name="start">Start signing</button></div>
+    <div name="signbox"></div><div class="out" name="out"></div>`);
+  pick(q('slot'), PDFA, 'Choose the PDF to send for signature', async f => { file = f; src = await openPdf(f); fields = []; page = 1; q('pg').innerHTML = [...Array(src.numPages)].map((_, i) => `<option>${i + 1}</option>`).join(''); show(); });
+  const drawSigners = () => {
+    q('slist').innerHTML = signers.length ? signers.map((s, i) => `<div class="row" style="margin:6px 0"><span class="badge" style="background:${s.color};min-width:28px;height:28px;margin:0">${i + 1}</span><b>${esc(s.name)}</b><span class="hint">${esc(s.email)}</span><button class="btn ghost sm" data-del="${i}">Remove</button></div>`).join('') : '<p class="hint">No signers yet. You can add yourself too.</p>';
+    q('fs').innerHTML = signers.map((s, i) => `<option value="${i}">${i + 1}. ${esc(s.name)}</option>`).join('');
+  };
+  q('slist').onclick = e => { const i = e.target.dataset.del; if (i == null) return; signers.splice(+i, 1); fields = fields.filter(f => f.s != i).map(f => ({...f, s: f.s > i ? f.s - 1 : f.s})); signers.forEach((s, k) => s.color = COLORS[k % COLORS.length]); drawSigners(); boxes(); };
+  q('sadd').onclick = () => { const n = q('sn').value.trim(), em = q('se').value.trim(); if (!n){ q('sn').focus(); return; } signers.push({name: n, email: em, color: COLORS[signers.length % COLORS.length]}); q('sn').value = q('se').value = ''; drawSigners(); };
+  drawSigners();
+  q('pg').onchange = () => { page = +q('pg').value; show(); };
+  let cv = null;
+  async function show(){ const r = await renderPage(src, page, 1.4); cv = r.c; cv.style.width = '100%'; const st = q('stage'); st.innerHTML = ''; st.append(cv);
+    cv.onclick = e => { if (!signers.length){ alert('Please add a signer first.'); return; } const rc = cv.getBoundingClientRect(), t = q('ft').value, [w, h] = SZ[t];
+      const x = Math.min(1 - w, Math.max(0, (e.clientX - rc.left) / rc.width - w / 2)), y = Math.min(1 - h, Math.max(0, (e.clientY - rc.top) / rc.height - h / 2));
+      fields.push({s: +q('fs').value, t, page, x, y, w, h}); boxes(); };
+    boxes(); }
+  function boxes(){ const st = q('stage'); st.querySelectorAll('.fbox').forEach(x => x.remove()); if (!cv) return;
+    fields.forEach((f, i) => { if (f.page !== page) return; const s = signers[f.s];
+      const bx = h(`<div class="fbox" title="Click to remove" style="left:${f.x * 100}%;top:${f.y * 100}%;width:${f.w * 100}%;height:${f.h * 100}%;border-color:${s.color};background:${s.color}22;color:${s.color}">${f.t} · ${esc(s.name.split(' ')[0])}</div>`);
+      bx.onclick = () => { fields.splice(i, 1); boxes(); }; st.append(bx); });
+    q('fc').textContent = fields.length ? `${fields.length} field(s) placed` : ''; }
+  // ---- signing, one signer after another
+  const done = [];
+  q('start').onclick = () => {
+    q('out').innerHTML = '';
+    try { need(file, 'Please choose a PDF.'); if (!signers.length) throw new Error('Please add at least one signer.');
+      signers.forEach((s, i) => { if (!fields.some(f => f.s === i && f.t === 'signature')) throw new Error(`Please place a Signature field for ${s.name}.`); }); }
+    catch (e) { q('out').innerHTML = `<div class="err">${esc(e.message)}</div>`; return; }
+    cur = 0; done.length = 0; signStep();
+  };
+  function signStep(){
+    const s = signers[cur], box = q('signbox'), texts = fields.map((f, i) => [f, i]).filter(([f]) => f.s === cur && f.t === 'text');
+    box.innerHTML = `<div class="res" style="align-items:stretch;background:#fff;border-color:${s.color}"><div><b style="color:${s.color}">Signer ${cur + 1} of ${signers.length}: ${esc(s.name)}</b><br><span class="hint">Hand the device to ${esc(s.name)}, or send them the PDF after you finish.</span></div>
+      <div class="tabs" data-tabs><button class="on" data-t="draw">Draw</button><button data-t="type">Type</button></div>
+      <canvas class="pad" width="700" height="180" data-pad></canvas><div data-typewrap hidden><input data-typed value="${esc(s.name)}" style="width:100%;font:italic 32px 'Brush Script MT','Segoe Script',cursive"></div>
+      ${texts.map(([f, i]) => `<label class="hint">Text field (page ${f.page})<input data-text="${i}" style="width:100%"></label>`).join('')}
+      <label class="hint" style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" data-agree style="width:18px;height:18px;margin-top:2px"> I agree to sign this document electronically, and that my electronic signature is as valid as my handwritten signature.</label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-ok>Adopt and sign</button><button class="btn ghost" data-clear>Clear</button></div></div>`;
+    const pad = box.querySelector('[data-pad]'), px = pad.getContext('2d'); let down = false, drawn = false, mode = 'draw';
+    px.lineWidth = 4; px.lineCap = px.lineJoin = 'round'; px.strokeStyle = '#111';
+    const pt = e => { const r = pad.getBoundingClientRect(); return [(e.clientX - r.left) * pad.width / r.width, (e.clientY - r.top) * pad.height / r.height]; };
+    pad.onpointerdown = e => { down = drawn = true; pad.setPointerCapture(e.pointerId); px.beginPath(); px.moveTo(...pt(e)); };
+    pad.onpointermove = e => { if (down){ px.lineTo(...pt(e)); px.stroke(); } }; pad.onpointerup = () => down = false;
+    box.querySelector('[data-clear]').onclick = () => { px.clearRect(0, 0, pad.width, pad.height); drawn = false; };
+    box.querySelector('[data-tabs]').onclick = e => { const t = e.target.dataset.t; if (!t) return; mode = t; box.querySelectorAll('[data-tabs] button').forEach(x => x.classList.toggle('on', x.dataset.t === t)); pad.hidden = t !== 'draw'; box.querySelector('[data-typewrap]').hidden = t !== 'type'; };
+    box.querySelector('[data-ok]').onclick = () => {
+      if (!box.querySelector('[data-agree]').checked){ alert('Please tick the box to agree to sign electronically.'); return; }
+      let sig; if (mode === 'draw'){ if (!drawn){ alert('Please draw your signature.'); return; } sig = trimCanvas(pad); } else sig = typedSig(box.querySelector('[data-typed]').value || s.name);
+      const ini = typedSig(s.name.split(/\s+/).map(w => w[0]).join('').toUpperCase(), 70);
+      const tv = {}; box.querySelectorAll('[data-text]').forEach(i => tv[i.dataset.text] = i.value);
+      done[cur] = {sig, ini, tv, at: new Date()};
+      if (++cur < signers.length) signStep(); else { box.innerHTML = ''; finish(); }
+    };
+    box.scrollIntoView({behavior: 'smooth', block: 'start'});
+  }
+  function finish(){ run(q('out'), async say => {
+    say('Building the signed PDF…'); const orig = new Uint8Array(await file.arrayBuffer()), origHash = await sha256Hex(orig);
+    const d = await loadPdfLib(file), pages = d.getPages(), f = await d.embedFont(PDFLib.StandardFonts.Helvetica), fb = await d.embedFont(PDFLib.StandardFonts.HelveticaBold), ink = PDFLib.rgb(.07, .1, .2);
+    const cache = new Map(), emb = async c => { if (!cache.has(c)) cache.set(c, await d.embedPng(await (await canvasBlob(c, 'image/png')).arrayBuffer())); return cache.get(c); };
+    const env = 'DXF-' + Math.random().toString(36).slice(2, 8).toUpperCase() + '-' + Date.now().toString(36).toUpperCase();
+    for (const [i, fl] of fields.entries()){
+      const p = pages[fl.page - 1], {width: W, height: H} = p.getSize(), x = fl.x * W, w = fl.w * W, hh = fl.h * H, y = H - fl.y * H - hh, dn = done[fl.s];
+      if (fl.t === 'signature' || fl.t === 'initials'){ const c = fl.t === 'signature' ? dn.sig : dn.ini, im = await emb(c), k = Math.min(w / c.width, hh / c.height); p.drawImage(im, {x: x + (w - c.width * k) / 2, y: y + (hh - c.height * k) / 2, width: c.width * k, height: c.height * k}); }
+      else { const t = fl.t === 'date' ? dn.at.toLocaleDateString() : fl.t === 'name' ? signers[fl.s].name : (dn.tv[i] || ''); const sz = Math.min(11, hh * .75); p.drawText(wa(t), {x: x + 2, y: y + (hh - sz) / 2 + 1, size: sz, font: f, color: ink, maxWidth: w}); }
+    }
+    // audit trail page
+    const a = d.addPage([595.28, 841.89]); let y = 790; const line = (t, o = {}) => { a.drawText(wa(t), {x: 50, y, size: o.size || 10, font: o.bold ? fb : f, color: o.color || ink}); y -= (o.gap || 16); };
+    a.drawRectangle({x: 0, y: 812, width: 595.28, height: 30, color: PDFLib.rgb(.055, .23, .18)});
+    a.drawText('DOXFOREST  ·  Certificate of completion', {x: 50, y: 822, size: 11, font: fb, color: PDFLib.rgb(1, 1, 1)});
+    line('Signing audit trail', {size: 18, bold: true, gap: 28});
+    line('Document: ' + file.name); line('Envelope ID: ' + env); line('Completed: ' + new Date().toString().slice(0, 33)); line('Signers: ' + signers.length + '   ·   Fields: ' + fields.length);
+    line('Original document SHA-256:', {gap: 13}); line(origHash, {size: 8, gap: 24});
+    signers.forEach((s, i) => { const dn = done[i];
+      line(`${i + 1}. ${s.name}`, {bold: true, size: 12, gap: 15}); line('Email: ' + (s.email || 'not given'), {gap: 13}); line('Signed: ' + dn.at.toString().slice(0, 33), {gap: 13});
+      line('Consent: agreed to sign electronically · Method: ' + (dn.sig.dataset && dn.sig.dataset.typed ? 'typed' : 'drawn') + ' signature', {gap: 13});
+      line('Device: ' + clip(navigator.userAgent.replace(/\s*\(.*?\)\s*/g, ' '), 80), {size: 8, gap: 10});
+      const k = Math.min(150 / dn.sig.width, 50 / dn.sig.height); if (cache.get(dn.sig)) a.drawImage(cache.get(dn.sig), {x: 390, y: y + 14, width: dn.sig.width * k, height: dn.sig.height * k});
+      y -= 22; if (y < 120){ y = 120; } });
+    line('This is a simple electronic signature with an audit trail. It is not a certified digital signature (DSC).', {size: 8, color: PDFLib.rgb(.4, .45, .42), gap: 12});
+    let bytes = await d.save();
+    if (q('seal') && q('seal').checked){ say('Adding a tamper-proof digital seal…'); bytes = await digitalSign(bytes, await selfCert('DOXFOREST e-sign seal', '', 'DOXFOREST'), {reason: 'Signed with DOXFOREST, envelope ' + env, visible: 'none'}); }
+    result(q('out'), pdfBlob(bytes), base(file.name) + '-signed.pdf', `· all ${signers.length} signed · envelope ${env}`);
+    const mails = signers.map(s => s.email).filter(Boolean);
+    if (mails.length) q('out').querySelector('.res').append(h(`<a class="btn ghost" href="mailto:${encodeURIComponent(mails.join(','))}?subject=${encodeURIComponent('Signed: ' + file.name)}&body=${encodeURIComponent('Hello,\n\nPlease find the signed document attached (envelope ' + env + ').\n\nSigned with DOXFOREST.')}">Email signers (attach the downloaded PDF)</a>`));
+  }); }
+  q('start').insertAdjacentHTML('afterend', '<label class="inl hint" style="display:flex;gap:6px;align-items:center"><input type="checkbox" name="seal" checked> Lock the finished PDF with a tamper-proof digital seal</label>');
+}},
+
+{id:'digital-signature', cat:'sign', tag:'DSC', name:'Digital signature', desc:'Sign a PDF with your DSC (.pfx / .p12) or a free self-signed certificate.', render(b){
+  let file, mode = 'p12';
+  pick(b, PDFA, 'Choose the PDF to sign', f => file = f);
+  const q = ui(b, `<h3 style="margin:16px 0 6px">Your certificate</h3>
+    <div class="tabs" name="tabs"><button class="on" data-t="p12">My DSC file (.pfx / .p12)</button><button data-t="self">Free self-signed</button></div>
+    <div name="t-p12"><div class="row"><label>Certificate file<input type="file" name="cf" accept=".pfx,.p12,application/x-pkcs12"></label><label>Password<input type="password" name="cp" autocomplete="off"></label></div>
+      <p class="hint">Your certificate and password stay on this device. USB token DSCs: export a .pfx from your token software, or use your token's own signer app.</p></div>
+    <div name="t-self" hidden><div class="row"><label>Your name<input name="nm" placeholder="Full name"></label><label>Email<input name="em" type="email"></label><label>Company (optional)<input name="org"></label></div>
+      <p class="hint">Proves the PDF was not changed after signing. Adobe will show "signer unknown" because it is not issued by a licensed authority. For legal filings (MCA, GST, tax), use a Class 3 DSC.</p></div>
+    <h3 style="margin:16px 0 6px">Details</h3>
+    <div class="row"><label>Reason<input name="rs" value="I approve this document"></label><label>Place<input name="lc" placeholder="City"></label><label>Visible stamp<select name="vs"><option value="br">Bottom right</option><option value="bl">Bottom left</option><option value="tr">Top right</option><option value="none">No stamp (invisible)</option></select></label><label>On page<select name="pg"><option value="last">Last page</option><option value="first">First page</option></select></label></div>
+    <button class="btn" name="go">Sign digitally</button><div class="out" name="out"></div>`);
+  q('tabs').onclick = e => { const t = e.target.dataset.t; if (!t) return; mode = t; q('tabs').querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.t === t)); q('t-p12').hidden = t !== 'p12'; q('t-self').hidden = t !== 'self'; };
+  q('go').onclick = () => run(q('out'), async say => {
+    need(file, 'Please choose a PDF.'); let cred;
+    if (mode === 'p12'){ const cf = q('cf').files[0]; need(cf, 'Please choose your .pfx or .p12 certificate file.'); say('Opening certificate…'); cred = await loadP12(cf, q('cp').value); q('cp').value = ''; }
+    else { const nm = q('nm').value.trim(); need(nm, 'Please type your name.'); cred = await selfCert(nm, q('em').value.trim(), q('org').value.trim(), say); }
+    say('Signing…'); await tick();
+    const out = await digitalSign(new Uint8Array(await file.arrayBuffer()), cred, {reason: q('rs').value, location: q('lc').value, visible: q('vs').value, page: q('pg').value});
+    result(q('out'), pdfBlob(out), base(file.name) + '-digitally-signed.pdf', `· signed as <b>${esc(cnOf(cred.cert.subject, ''))}</b>`);
+  }, q('go'));
+}},
+
+{id:'verify-signature', cat:'sign', tag:'✓', name:'Verify signatures', desc:'Check who signed a PDF and whether it was changed after signing.', render(b){
+  let file; pick(b, PDFA, 'Choose a signed PDF', f => file = f);
+  const q = ui(b, `<button class="btn" name="go">Check signatures</button><div class="out" name="out"></div>`);
+  q('go').onclick = () => run(q('out'), async () => {
+    need(file); const r = await verifySigs(new Uint8Array(await file.arrayBuffer()));
+    if (!r.length) throw new Error('No digital signature found in this PDF. (A signature picture alone is not a digital signature.)');
+    q('out').innerHTML = r.map((x, i) => x.error ? `<div class="err">Signature ${i + 1}: ${x.error}</div>` :
+      `<div class="${x.ok ? 'res' : 'err'}" style="margin-bottom:10px"><div><b>${x.ok ? '✓ Valid' : '✗ Not valid'}</b> · Signature ${i + 1} of ${r.length}</div>
+      <div>Signed by: <b>${esc(x.signer || 'Unknown')}</b>${x.self ? ' (self-signed)' : ''}<br>Issued by: ${esc(x.issuer || '')}<br>Signed on: ${x.when ? x.when.toLocaleString() : 'not stated'}<br>
+      Document unchanged since signing: <b>${x.intact ? 'Yes' : 'No – it was changed'}</b><br>${x.whole ? 'Covers the whole document.' : 'More content was added later (for example another signature).'}</div></div>`).join('');
+  }, q('go'));
+}},
+
+/* ----------------------------- IMAGE ----------------------------- */
+{id:'resize-image', cat:'img', tag:'RSZ', name:'Resize image', desc:'Change width and height by pixels or percent. Works on many photos at once.', render(b){
+  let files = [], first = null;
+  const z = drop('image/*', true, 'Choose images'); b.append(z);
+  const q = ui(b, `<p class="hint" name="info"></p><div class="row"><label>By<select name="by"><option value="px">Pixels</option><option value="pct">Percent</option></select></label><label>Width<input type="number" name="w"></label><label>Height<input type="number" name="hh"></label><label>Percent<input type="number" name="pct" value="50"></label><label class="inl"><input type="checkbox" name="lock" checked> Keep shape</label></div>
+    <div class="row"><label>Save as<select name="fmt"><option value="same">Same type</option><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></label><label>Quality<input type="range" name="ql" min="40" max="100" value="90"></label></div><button class="btn" name="go">Resize</button><div class="out" name="out"></div>`);
+  z.onfiles = async fs => { files = fs.filter(f => f.type.startsWith('image/')); if (!files.length) return; first = await loadImg(files[0]); q('w').value = first.naturalWidth; q('hh').value = first.naturalHeight; q('info').textContent = `${files.length} image(s). First one is ${first.naturalWidth} × ${first.naturalHeight} px.`; };
+  q('w').oninput = () => { if (q('lock').checked && first) q('hh').value = Math.round(q('w').value * first.naturalHeight / first.naturalWidth); };
+  q('hh').oninput = () => { if (q('lock').checked && first) q('w').value = Math.round(q('hh').value * first.naturalWidth / first.naturalHeight); };
+  q('go').onclick = () => run(q('out'), async say => {
+    need(files, 'Please choose images.'); const items = [];
+    for (const [i, f] of files.entries()){
+      say(`Image ${i+1} of ${files.length}…`); const img = await loadImg(f); let w, hh;
+      if (q('by').value === 'pct'){ const k = (+q('pct').value || 100) / 100; w = img.naturalWidth * k; hh = img.naturalHeight * k; }
+      else { w = +q('w').value || img.naturalWidth; hh = +q('hh').value || img.naturalHeight; if (q('lock').checked && i > 0) hh = w * img.naturalHeight / img.naturalWidth; }
+      const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(hh)); const x = c.getContext('2d'); x.imageSmoothingQuality = 'high';
+      let t = q('fmt').value === 'same' ? (['image/jpeg','image/png','image/webp'].includes(f.type) ? f.type : 'image/png') : q('fmt').value;
+      if (t === 'image/jpeg'){ x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); }
+      x.drawImage(img, 0, 0, c.width, c.height);
+      items.push({name: `${base(f.name)}-${c.width}x${c.height}.${extOf(t)}`, blob: await canvasBlob(c, t, +q('ql').value / 100)});
+    }
+    await giveMany(q('out'), items, 'resized-images.zip');
+  }, q('go'));
+}},
+
+{id:'crop-image', cat:'img', tag:'CRP', name:'Crop image', desc:'Cut out part of a photo. Free, square, 16:9 or circle.', render(b){
+  let img, file, sel = null, start = null;
+  pick(b, 'image/*', 'Choose an image', async f => { file = f; img = await loadImg(f); setup(); });
+  const q = ui(b, `<div class="row"><label>Shape<select name="ratio"><option value="0">Free</option><option value="1">Square 1:1</option><option value="1.3333">4:3</option><option value="1.7778">16:9</option><option value="0.75">3:4</option><option value="0.5625">9:16 (story)</option><option value="c">Circle</option></select></label><label>Save as<select name="fmt"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option></select></label></div>
+    <p class="hint">Drag on the picture to choose the area.</p><div class="stage"><canvas name="cv" width="10" height="10"></canvas></div><button class="btn" name="go">Crop image</button><div class="out" name="out"></div>`);
+  const cv = q('cv'), x = cv.getContext('2d');
+  const ratio = () => { const v = q('ratio').value; return v === 'c' ? 1 : +v || 0; };
+  function setup(){ const k = Math.min(1, 1000 / img.naturalWidth); cv.width = Math.round(img.naturalWidth * k); cv.height = Math.round(img.naturalHeight * k); def(); }
+  function def(){ if (!img) return; const r = ratio(); let w = cv.width * .8, hh = cv.height * .8; if (r){ if (w / hh > r) w = hh * r; else hh = w / r; } sel = {x: (cv.width - w) / 2, y: (cv.height - hh) / 2, w, h: hh}; draw(); }
+  function draw(){ x.clearRect(0, 0, cv.width, cv.height); x.drawImage(img, 0, 0, cv.width, cv.height); if (!sel) return;
+    x.fillStyle = '#000a'; x.fillRect(0, 0, cv.width, cv.height); x.save(); x.beginPath();
+    if (q('ratio').value === 'c') x.ellipse(sel.x + sel.w/2, sel.y + sel.h/2, sel.w/2, sel.h/2, 0, 0, 7); else x.rect(sel.x, sel.y, sel.w, sel.h);
+    x.clip(); x.drawImage(img, 0, 0, cv.width, cv.height); x.restore(); x.strokeStyle = '#8FE0A8'; x.lineWidth = 2; x.strokeRect(sel.x, sel.y, sel.w, sel.h); }
+  const pt = e => { const r = cv.getBoundingClientRect(); return [Math.max(0, Math.min(cv.width, (e.clientX - r.left) * cv.width / r.width)), Math.max(0, Math.min(cv.height, (e.clientY - r.top) * cv.height / r.height))]; };
+  cv.onpointerdown = e => { if (!img) return; cv.setPointerCapture(e.pointerId); start = pt(e); };
+  cv.onpointermove = e => { if (!start) return; const p = pt(e); let w = p[0] - start[0], hh = p[1] - start[1]; const r = ratio(); if (r) hh = Math.abs(w) / r * (Math.sign(hh) || 1);
+    let sx = w < 0 ? start[0] + w : start[0], sy = hh < 0 ? start[1] + hh : start[1]; w = Math.abs(w); hh = Math.abs(hh);
+    if (sy + hh > cv.height || sy < 0 || sx + w > cv.width) return; sel = {x: sx, y: sy, w, h: hh}; draw(); };
+  cv.onpointerup = () => start = null;
+  q('ratio').onchange = def;
+  q('go').onclick = () => run(q('out'), async () => {
+    need(img, 'Please choose an image.'); if (!sel || sel.w < 2) throw new Error('Drag on the picture to choose an area.');
+    const k = img.naturalWidth / cv.width, c = document.createElement('canvas'); c.width = Math.round(sel.w * k); c.height = Math.round(sel.h * k);
+    const o = c.getContext('2d'); let t = q('fmt').value; const circ = q('ratio').value === 'c';
+    if (circ){ t = 'image/png'; o.beginPath(); o.ellipse(c.width/2, c.height/2, c.width/2, c.height/2, 0, 0, 7); o.clip(); }
+    else if (t === 'image/jpeg'){ o.fillStyle = '#fff'; o.fillRect(0, 0, c.width, c.height); }
+    o.drawImage(img, sel.x * k, sel.y * k, c.width, c.height, 0, 0, c.width, c.height);
+    result(q('out'), await canvasBlob(c, t, .92), `${base(file.name)}-cropped.${extOf(t)}`);
+  }, q('go'));
+}},
+
+{id:'remove-bg', cat:'img', tag:'BG', name:'Remove background', desc:'Cut out the person or product. Make it clear, white or any colour.', render(b){
+  let file, img;
+  pick(b, 'image/*', 'Choose a photo', async f => { file = f; img = await loadImg(f); });
+  const q = ui(b, `<div class="row"><label>New background<select name="bg"><option value="">Clear (transparent)</option><option value="#ffffff">White</option><option value="custom">Pick a colour</option></select></label><label>Colour<input type="color" name="col" value="#2563eb"></label></div>
+    <div class="row"><button class="btn" name="ai">Remove with AI (best)</button><button class="btn ghost" name="key">Remove a plain colour</button><label>Strength<input type="range" name="tol" min="5" max="120" value="40"></label></div>
+    <p class="hint">AI mode downloads a free model the first time (about 40 MB), then works offline in your browser. "Plain colour" is fast and good for logos and plain walls.</p><div class="out" name="out"></div>`);
+  const fill = () => { const v = q('bg').value; return v === 'custom' ? q('col').value : v; };
+  async function finish(blob, say){ const fc = fill(); if (!fc) return result(q('out'), blob, base(file.name) + '-no-bg.png');
+    const i = await loadImg(blob), c = document.createElement('canvas'); c.width = i.naturalWidth; c.height = i.naturalHeight; const x = c.getContext('2d'); x.fillStyle = fc; x.fillRect(0, 0, c.width, c.height); x.drawImage(i, 0, 0);
+    result(q('out'), await canvasBlob(c, 'image/jpeg', .95), base(file.name) + '-new-bg.jpg'); }
+  q('ai').onclick = () => run(q('out'), async say => {
+    need(file); say('Loading the AI model…');
+    let m; try { m = await import(CDN.bg); } catch (e) { throw new Error('Could not load the AI model. Check your internet, or use "Remove a plain colour".'); }
+    const out = await m.removeBackground(file, {progress: (k, c, t) => t && say(`Downloading AI model… ${Math.round(c / t * 100)}%`)});
+    say('Finishing…'); await finish(out, say);
+  }, q('ai'));
+  q('key').onclick = () => run(q('out'), async () => {
+    need(img); const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight; const x = c.getContext('2d'); x.drawImage(img, 0, 0);
+    const id = x.getImageData(0, 0, c.width, c.height), d = id.data, W = c.width, H = c.height;
+    const corners = [0, W - 1, (H - 1) * W, H * W - 1].map(i => [d[i*4], d[i*4+1], d[i*4+2]]);
+    const ref = corners.map((_, k) => k).sort((a, z) => corners.reduce((s, c2) => s + Math.hypot(...c2.map((v, j) => v - corners[a][j])), 0) - corners.reduce((s, c2) => s + Math.hypot(...c2.map((v, j) => v - corners[z][j])), 0))[0];
+    const [r0, g0, b0] = corners[ref], tol = +q('tol').value;
+    for (let i = 0; i < d.length; i += 4){ const dist = Math.hypot(d[i] - r0, d[i+1] - g0, d[i+2] - b0); if (dist < tol) d[i+3] = 0; else if (dist < tol * 1.5) d[i+3] = Math.round(255 * (dist - tol) / (tol * .5)); }
+    x.putImageData(id, 0, 0); await finish(await canvasBlob(c, 'image/png'));
+  }, q('key'));
+}},
+
+{id:'compress-image', cat:'img', tag:'KB', name:'Compress image to size', desc:'Make a photo smaller, even under an exact size like 50 KB for forms.', render(b){
+  let file, img;
+  pick(b, 'image/*', 'Choose a photo', async f => { file = f; img = await loadImg(f); q('info').textContent = `Now ${size(f.size)}, ${img.naturalWidth} × ${img.naturalHeight} px.`; });
+  const q = ui(b, `<p class="hint" name="info"></p><div class="row"><label>Target size (KB)<input type="number" name="kb" value="100"></label><label>Save as<select name="t"><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option></select></label></div>
+    <p class="hint">Popular: 20 KB, 50 KB, 100 KB, 200 KB (exam, job and visa forms).</p><button class="btn" name="go">Compress</button><div class="out" name="out"></div>`);
+  q('go').onclick = () => run(q('out'), async say => {
+    need(img); const target = (+q('kb').value || 100) * 1024, t = q('t').value; let w = img.naturalWidth, hh = img.naturalHeight, best = null;
+    for (let round = 0; round < 12; round++){
+      const c = document.createElement('canvas'); c.width = Math.round(w); c.height = Math.round(hh); const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.imageSmoothingQuality = 'high'; x.drawImage(img, 0, 0, c.width, c.height);
+      let lo = .1, hi = .95, got = null;
+      for (let i = 0; i < 7; i++){ const m = (lo + hi) / 2, bl = await canvasBlob(c, t, m); if (bl.size <= target){ got = bl; lo = m; } else hi = m; }
+      say(`Trying ${c.width} × ${c.height} px…`);
+      if (got){ best = got; break; } w *= .85; hh *= .85;
+    }
+    if (!best) throw new Error('Could not reach that size. Try a bigger target.');
+    result(q('out'), best, `${base(file.name)}-${Math.round(best.size / 1024)}kb.${extOf(t)}`);
+  }, q('go'));
+}},
+
+{id:'convert-image', cat:'img', tag:'CNV', name:'Convert image', desc:'Change photos to JPG, PNG or WebP. Works on many files.', render(b){
+  let files = []; const z = drop('image/*', true, 'Choose images'); b.append(z);
+  const q = ui(b, `<p class="hint" name="info"></p><div class="row"><label>Convert to<select name="t"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></label></div><p class="hint">HEIC iPhone photos open in Safari only.</p><button class="btn" name="go">Convert</button><div class="out" name="out"></div>`);
+  z.onfiles = fs => { files = fs; q('info').textContent = `${fs.length} file(s) chosen.`; };
+  q('go').onclick = () => run(q('out'), async say => {
+    need(files); const t = q('t').value, items = [];
+    for (const [i, f] of files.entries()){ say(`Image ${i+1} of ${files.length}…`); const img = await loadImg(f), c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight; const x = c.getContext('2d');
+      if (t === 'image/jpeg'){ x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); } x.drawImage(img, 0, 0); items.push({name: `${base(f.name)}.${extOf(t)}`, blob: await canvasBlob(c, t, .92)}); }
+    await giveMany(q('out'), items, 'converted-images.zip');
+  }, q('go'));
+}},
+
+{id:'photo-privacy', cat:'img', tag:'GPS', name:'Remove photo data', desc:'Remove hidden GPS location and camera details before sharing.', render(b){
+  let files = []; const z = drop('image/jpeg,image/png,image/webp', true, 'Choose photos'); b.append(z);
+  const q = ui(b, `<p class="hint" name="info">Photos from phones often hide where they were taken. This makes a clean copy.</p><button class="btn" name="go">Clean photos</button><div class="out" name="out"></div>`);
+  z.onfiles = fs => { files = fs; q('info').textContent = `${fs.length} photo(s) chosen.`; };
+  q('go').onclick = () => run(q('out'), async () => {
+    need(files); const items = [];
+    for (const f of files){ const img = await loadImg(f), c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight; c.getContext('2d').drawImage(img, 0, 0);
+      const t = f.type === 'image/png' ? 'image/png' : 'image/jpeg'; items.push({name: `${base(f.name)}-clean.${extOf(t)}`, blob: await canvasBlob(c, t, .95)}); }
+    await giveMany(q('out'), items, 'clean-photos.zip');
+  }, q('go'));
+}},
+
+/* ----------------------------- VIDEO ----------------------------- */
+{id:'compress-video', cat:'video', tag:'CMP', name:'Compress video', desc:'Make a video file smaller for WhatsApp, email or upload.', render(b){
+  let file; pick(b, 'video/*', 'Choose a video', f => file = f);
+  const q = ui(b, `<div class="row"><label>Size<select name="r"><option value="0">Keep size</option><option value="1080">1080p</option><option value="720" selected>720p</option><option value="480">480p</option><option value="360">360p</option></select></label><label>Quality<select name="b"><option value="4000000">High</option><option value="2000000" selected>Medium</option><option value="900000">Low (smallest)</option></select></label><label>Format<select name="f">${vidFormatOptions()}</select></label></div>
+    <p class="hint">Runs in your browser at normal playback speed (a 2-minute video takes about 2 minutes).</p><button class="btn" name="go">Compress video</button><div class="out" name="out"></div>`);
+  q('go').onclick = () => run(q('out'), async say => {
+    need(file); const r = await processVideo(file, {maxH: +q('r').value, vbps: +q('b').value, ext: q('f').value}, say), pct = Math.round((1 - r.blob.size / file.size) * 100);
+    if (pct <= 0) throw new Error('This video is already small. Try a lower size or quality.');
+    result(q('out'), r.blob, `${base(file.name)}-small.${r.ext}`, `· <b>${pct}% smaller</b> (was ${size(file.size)})`);
+  }, q('go'));
+}},
+
+{id:'trim-video', cat:'video', tag:'CUT', name:'Trim video', desc:'Cut the start and end of a video to keep only the part you want.', render(b){
+  let file; const q0 = ui(b, '<div name="slot"></div>');
+  const q = ui(b, `<video name="v" controls class="prev" style="width:100%;display:none;margin-top:10px"></video>
+    <div class="row"><label>Start (seconds)<input type="number" step="0.1" name="s" value="0"></label><button class="btn ghost sm" name="ss">Use current time</button><label>End (seconds)<input type="number" step="0.1" name="e"></label><button class="btn ghost sm" name="se">Use current time</button><label>Format<select name="f">${vidFormatOptions()}</select></label></div>
+    <button class="btn" name="go">Trim video</button><div class="out" name="out"></div>`);
+  pick(q0('slot'), 'video/*', 'Choose a video', f => { file = f; const v = q('v'); v.src = URL.createObjectURL(f); v.style.display = 'block'; v.onloadedmetadata = () => q('e').value = v.duration.toFixed(1); });
+  q('ss').onclick = () => q('s').value = q('v').currentTime.toFixed(1);
+  q('se').onclick = () => q('e').value = q('v').currentTime.toFixed(1);
+  q('go').onclick = () => run(q('out'), async say => { need(file); q('v').pause(); const r = await processVideo(file, {start: q('s').value, end: q('e').value, ext: q('f').value}, say); result(q('out'), r.blob, `${base(file.name)}-trimmed.${r.ext}`); }, q('go'));
+}},
+
+{id:'convert-video', cat:'video', tag:'CNV', name:'Convert video', desc:'Change a video to MP4 or WebM, or save just the sound as MP3.', render(b){
+  let file; pick(b, 'video/*', 'Choose a video', f => file = f);
+  const q = ui(b, `<div class="row"><label>Convert to<select name="f">${vidFormatOptions()}<option value="mp3">MP3 (sound only)</option><option value="wav">WAV (sound only)</option></select></label></div><button class="btn" name="go">Convert</button><div class="out" name="out"></div>`);
+  q('go').onclick = () => run(q('out'), async say => {
+    need(file); const f = q('f').value;
+    if (f === 'mp3' || f === 'wav'){ say('Reading sound…'); const buf = await decodeAudio(file); const bl = f === 'mp3' ? await toMp3(buf, 192, false, say) : toWav(buf); return result(q('out'), bl, `${base(file.name)}.${f}`); }
+    const r = await processVideo(file, {ext: f}, say); result(q('out'), r.blob, `${base(file.name)}.${r.ext}`);
+  }, q('go'));
+}},
+
+/* ----------------------------- AUDIO ----------------------------- */
+{id:'mp3-converter', cat:'audio', tag:'MP3', name:'MP3 converter', desc:'Turn WAV, M4A, OGG, or a video, into MP3 or WAV.', render(b){
+  let files = []; const z = drop('audio/*,video/*', true, 'Choose audio or video files'); b.append(z);
+  const q = ui(b, `<p class="hint" name="info"></p><div class="row"><label>Convert to<select name="f"><option value="mp3">MP3</option><option value="wav">WAV</option></select></label><label>MP3 quality<select name="k"><option value="128">128 kbps (small)</option><option value="192" selected>192 kbps</option><option value="256">256 kbps</option><option value="320">320 kbps (best)</option></select></label><label class="inl"><input type="checkbox" name="m"> Mono</label></div><button class="btn" name="go">Convert</button><div class="out" name="out"></div>`);
+  z.onfiles = fs => { files = fs; q('info').textContent = `${fs.length} file(s) chosen.`; };
+  q('go').onclick = () => run(q('out'), async say => {
+    need(files); const items = [];
+    for (const [i, f] of files.entries()){ say(`File ${i+1} of ${files.length}: reading…`); const buf = await decodeAudio(f);
+      items.push({name: `${base(f.name)}.${q('f').value}`, blob: q('f').value === 'mp3' ? await toMp3(buf, +q('k').value, q('m').checked, say) : toWav(buf)}); }
+    await giveMany(q('out'), items, 'converted-audio.zip');
+  }, q('go'));
+}},
+
+{id:'audio-cutter', cat:'audio', tag:'CUT', name:'Audio cutter', desc:'Cut a song or recording. Make ringtones with fade in and out.', render(b){
+  let file, buf = null, src = null, ac = null;
+  const q0 = ui(b, '<div name="slot"></div>');
+  const q = ui(b, `<canvas class="wave" name="wv" width="1000" height="120" style="margin-top:12px"></canvas><p class="hint">Drag on the wave to choose the part to keep.</p>
+    <div class="row"><label>Start (s)<input type="number" step="0.1" name="s" value="0"></label><label>End (s)<input type="number" step="0.1" name="e"></label><button class="btn ghost sm" name="play">▶ Play part</button><label class="inl"><input type="checkbox" name="fi"> Fade in</label><label class="inl"><input type="checkbox" name="fo"> Fade out</label><label>Save as<select name="f"><option value="mp3">MP3</option><option value="wav">WAV</option></select></label></div>
+    <button class="btn" name="go">Cut audio</button><div class="out" name="out"></div>`);
+  const cv = q('wv'), x = cv.getContext('2d');
+  function draw(){ x.fillStyle = '#101321'; x.fillRect(0, 0, cv.width, cv.height); if (!buf) return;
+    const d = buf.getChannelData(0), step = Math.ceil(d.length / cv.width), s = +q('s').value / buf.duration * cv.width, e = +q('e').value / buf.duration * cv.width;
+    x.fillStyle = '#8FE0A833'; x.fillRect(s, 0, e - s, cv.height);
+    for (let i = 0; i < cv.width; i++){ let mn = 1, mx = -1; for (let j = 0; j < step; j += 8){ const v = d[i * step + j] || 0; if (v < mn) mn = v; if (v > mx) mx = v; }
+      x.fillStyle = i >= s && i <= e ? '#8FE0A8' : '#56655d'; x.fillRect(i, (1 + mn) * cv.height / 2, 1, Math.max(1, (mx - mn) * cv.height / 2)); } }
+  pick(q0('slot'), 'audio/*,video/*', 'Choose an audio file', f => run(q('out'), async () => { file = f; buf = await decodeAudio(f); q('s').value = 0; q('e').value = buf.duration.toFixed(1); draw(); q('out').innerHTML = `<p class="hint">Length: ${buf.duration.toFixed(1)} seconds</p>`; }));
+  let st = null; const tm = e => { const r = cv.getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * (buf ? buf.duration : 0); };
+  cv.onpointerdown = e => { if (!buf) return; cv.setPointerCapture(e.pointerId); st = tm(e); };
+  cv.onpointermove = e => { if (st == null) return; const t = tm(e); q('s').value = Math.min(st, t).toFixed(1); q('e').value = Math.max(st, t).toFixed(1); draw(); };
+  cv.onpointerup = () => st = null; q('s').oninput = q('e').oninput = draw;
+  q('play').onclick = () => { if (!buf) return; if (src){ try { src.stop(); } catch (e) {} } ac = ac || new (window.AudioContext || window.webkitAudioContext)(); src = ac.createBufferSource(); src.buffer = buf; src.connect(ac.destination); const s = +q('s').value; src.start(0, s, Math.max(.1, +q('e').value - s)); };
+  q('go').onclick = () => run(q('out'), async say => {
+    need(buf, 'Please choose an audio file.'); const s = +q('s').value, e = +q('e').value; if (!(e > s)) throw new Error('The end must be after the start.');
+    const part = sliceAudio(buf, s, e, q('fi').checked, q('fo').checked);
+    result(q('out'), q('f').value === 'mp3' ? await toMp3(part, 192, false, say) : toWav(part), `${base(file.name)}-cut.${q('f').value}`);
+  }, q('go'));
+}},
+
+/* ----------------------------- TEXT ----------------------------- */
+{id:'word-counter', cat:'text', tag:'WC', name:'Word counter', desc:'Count words, characters, sentences and reading time.', render(b){
+  const q = ui(b, `<textarea name="t" placeholder="Type or paste your text here…"></textarea><div class="stats" name="st"></div><div name="top" class="hint"></div>`);
+  const up = () => { const t = q('t').value, words = t.match(/[\p{L}\p{N}'’-]+/gu) || [];
+    const sent = (t.match(/[^.!?。！？]+[.!?。！？]+/g) || []).length || (t.trim() ? 1 : 0), para = t.split(/\n\s*\n/).filter(p => p.trim()).length;
+    const st = [['Words', words.length], ['Characters', t.length], ['No spaces', t.replace(/\s/g, '').length], ['Sentences', sent], ['Paragraphs', para], ['Reading time', Math.max(0, Math.ceil(words.length / 230)) + ' min'], ['Speaking time', Math.max(0, Math.ceil(words.length / 140)) + ' min']];
+    q('st').innerHTML = st.map(([k, v]) => `<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('');
+    const freq = {}; words.forEach(w => { w = w.toLowerCase(); if (w.length > 3) freq[w] = (freq[w] || 0) + 1; });
+    const top = Object.entries(freq).sort((a, c) => c[1] - a[1]).slice(0, 8); q('top').innerHTML = top.length ? 'Most used: ' + top.map(([w, n]) => `<b>${esc(w)}</b> (${n})`).join(', ') : ''; };
+  q('t').oninput = up; up();
+}},
+
+{id:'case-converter', cat:'text', tag:'Aa', name:'Case converter', desc:'UPPER, lower, Title, Sentence, camelCase, snake_case and more.', render(b){
+  const q = ui(b, `<textarea name="t" placeholder="Paste your text here…"></textarea><div class="row" name="btns"></div><button class="btn ghost sm" name="cp">Copy text</button>`);
+  const words = s => s.replace(/([a-z])([A-Z])/g, '$1 $2').split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  const C = {
+    'UPPER CASE': s => s.toUpperCase(), 'lower case': s => s.toLowerCase(),
+    'Title Case': s => s.toLowerCase().replace(/(^|[\s\-("'])(\p{L})/gu, (m, a, c) => a + c.toUpperCase()),
+    'Sentence case': s => s.toLowerCase().replace(/(^\s*|[.!?]\s+)(\p{L})/gu, (m, a, c) => a + c.toUpperCase()),
+    'camelCase': s => words(s).map((w, i) => i ? w[0].toUpperCase() + w.slice(1).toLowerCase() : w.toLowerCase()).join(''),
+    'PascalCase': s => words(s).map(w => w[0].toUpperCase() + w.slice(1).toLowerCase()).join(''),
+    'snake_case': s => words(s).join('_').toLowerCase(), 'kebab-case': s => words(s).join('-').toLowerCase(),
+    'CONSTANT_CASE': s => words(s).join('_').toUpperCase(),
+    'aLtErNaTe': s => [...s].map((c, i) => i % 2 ? c.toUpperCase() : c.toLowerCase()).join(''),
+    'iNVERSE': s => [...s].map(c => c === c.toUpperCase() ? c.toLowerCase() : c.toUpperCase()).join(''),
+    'Remove extra spaces': s => s.replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim()
+  };
+  Object.keys(C).forEach(k => { const bt = h(`<button class="btn ghost sm">${k}</button>`); bt.onclick = () => q('t').value = C[k](q('t').value); q('btns').append(bt); });
+  q('cp').onclick = () => copy(q('t').value, q('cp'));
+}},
+
+/* ----------------------------- DEVELOPER ----------------------------- */
+{id:'json-formatter', cat:'dev', tag:'{ }', name:'JSON formatter', desc:'Make JSON readable, check it for errors, or minify it.', render(b){
+  const q = ui(b, `<textarea name="t" class="mono" placeholder='{"paste":"your JSON here"}'></textarea>
+    <div class="row"><label>Indent<select name="i"><option value="2">2 spaces</option><option value="4">4 spaces</option><option value="tab">Tab</option></select></label><label class="inl"><input type="checkbox" name="sort"> Sort keys</label><button class="btn" name="fmt">Format</button><button class="btn ghost" name="min">Minify</button><button class="btn ghost" name="cp">Copy</button></div><div name="msg"></div>`);
+  const sortK = v => Array.isArray(v) ? v.map(sortK) : v && typeof v === 'object' ? Object.keys(v).sort().reduce((o, k) => (o[k] = sortK(v[k]), o), {}) : v;
+  const parse = () => { const s = q('t').value; try { let v = JSON.parse(s); if (q('sort').checked) v = sortK(v); q('msg').innerHTML = '<div class="res">✓ Valid JSON</div>'; return v; }
+    catch (e) { const m = /position (\d+)/.exec(e.message); let where = ''; if (m){ const pre = s.slice(0, +m[1]).split('\n'); where = ` (line ${pre.length}, column ${pre[pre.length - 1].length + 1})`; }
+      q('msg').innerHTML = `<div class="err">Not valid JSON${where}: ${esc(e.message)}</div>`; throw e; } };
+  q('fmt').onclick = () => { try { const v = parse(); q('t').value = JSON.stringify(v, null, q('i').value === 'tab' ? '\t' : +q('i').value); } catch (e) {} };
+  q('min').onclick = () => { try { q('t').value = JSON.stringify(parse()); } catch (e) {} };
+  q('cp').onclick = () => copy(q('t').value, q('cp'));
+}},
+
+{id:'base64', cat:'dev', tag:'B64', name:'Base64 encoder', desc:'Encode or decode Base64 text, and turn files into Base64.', render(b){
+  const q = ui(b, `<textarea name="t" class="mono" placeholder="Text or Base64…"></textarea>
+    <div class="row"><button class="btn" name="en">Encode</button><button class="btn ghost" name="de">Decode</button><label class="inl"><input type="checkbox" name="url"> URL-safe</label><button class="btn ghost" name="cp">Copy</button></div>
+    <div class="row"><label>File to Base64<input type="file" name="f"></label><label class="inl"><input type="checkbox" name="du" checked> As data URL</label></div><div name="msg"></div>`);
+  const enc = s => { const bytes = new TextEncoder().encode(s); let bin = ''; for (let i = 0; i < bytes.length; i += 8192) bin += String.fromCharCode(...bytes.subarray(i, i + 8192)); return btoa(bin); };
+  q('en').onclick = () => { let r = enc(q('t').value); if (q('url').checked) r = r.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); q('t').value = r; q('msg').innerHTML = ''; };
+  q('de').onclick = () => { try { let s = q('t').value.trim().replace(/^data:[^,]*,/, '').replace(/-/g, '+').replace(/_/g, '/').replace(/\s/g, ''); while (s.length % 4) s += '=';
+      q('t').value = new TextDecoder().decode(Uint8Array.from(atob(s), c => c.charCodeAt(0))); q('msg').innerHTML = ''; } catch (e) { q('msg').innerHTML = '<div class="err">This is not valid Base64.</div>'; } };
+  q('cp').onclick = () => copy(q('t').value, q('cp'));
+  q('f').onchange = () => { const f = q('f').files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { q('t').value = q('du').checked ? r.result : r.result.split(',')[1]; q('msg').innerHTML = `<p class="hint">${esc(f.name)} · ${size(f.size)} → ${size(q('t').value.length)} of text</p>`; }; r.readAsDataURL(f); };
+}},
+
+{id:'url-encoder', cat:'dev', tag:'%20', name:'URL encoder', desc:'Encode or decode text for web links.', render(b){
+  const q = ui(b, `<textarea name="t" class="mono" placeholder="https://example.com/?q=hello world"></textarea><div class="row"><button class="btn" name="en">Encode</button><button class="btn ghost" name="de">Decode</button><button class="btn ghost" name="cp">Copy</button></div><div name="msg"></div>`);
+  q('en').onclick = () => q('t').value = encodeURIComponent(q('t').value);
+  q('de').onclick = () => { try { q('t').value = decodeURIComponent(q('t').value.replace(/\+/g, ' ')); q('msg').innerHTML = ''; } catch (e) { q('msg').innerHTML = '<div class="err">This text cannot be decoded.</div>'; } };
+  q('cp').onclick = () => copy(q('t').value, q('cp'));
+}},
+
+{id:'hash', cat:'dev', tag:'#', name:'Hash generator', desc:'Make SHA-1, SHA-256 or SHA-512 hashes of text or files.', render(b){
+  const q = ui(b, `<textarea name="t" class="mono" placeholder="Text to hash…"></textarea><div class="row"><label>Or a file<input type="file" name="f"></label><button class="btn" name="go">Make hashes</button></div><div name="o" class="mono"></div>`);
+  q('go').onclick = async () => { const f = q('f').files[0], data = f ? await f.arrayBuffer() : new TextEncoder().encode(q('t').value);
+    if (!crypto.subtle){ q('o').innerHTML = '<div class="err">Hashing needs a secure (https) page.</div>'; return; }
+    const rows = []; for (const a of ['SHA-1', 'SHA-256', 'SHA-384', 'SHA-512']){ const hb = await crypto.subtle.digest(a, data); rows.push(`<p><b>${a}</b><br><span style="word-break:break-all">${[...new Uint8Array(hb)].map(x => x.toString(16).padStart(2, '0')).join('')}</span></p>`); }
+    q('o').innerHTML = rows.join(''); };
+}},
+
+{id:'password', cat:'dev', tag:'***', name:'Password & UUID generator', desc:'Strong random passwords and UUIDs, made on your device.', render(b){
+  const q = ui(b, `<div class="row"><label>Length<input type="number" name="n" value="16" min="4" max="128"></label><label class="inl"><input type="checkbox" name="u" checked> A–Z</label><label class="inl"><input type="checkbox" name="l" checked> a–z</label><label class="inl"><input type="checkbox" name="d" checked> 0–9</label><label class="inl"><input type="checkbox" name="s" checked> !@#</label></div>
+    <div class="pw" name="pw"></div><div class="row"><button class="btn" name="go">New password</button><button class="btn ghost" name="cp">Copy</button><button class="btn ghost" name="uu">New UUID</button></div>`);
+  const rnd = n => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; };
+  q('go').onclick = () => { const sets = [['u', 'ABCDEFGHJKLMNPQRSTUVWXYZ'], ['l', 'abcdefghijkmnopqrstuvwxyz'], ['d', '23456789'], ['s', '!@#$%^&*()-_=+[]{}?']].filter(([k]) => q(k).checked).map(s => s[1]);
+    if (!sets.length){ q('pw').textContent = 'Tick at least one box.'; return; } const all = sets.join(''), n = Math.max(4, Math.min(128, +q('n').value || 16));
+    const p = sets.map(s => s[rnd(s.length)]); while (p.length < n) p.push(all[rnd(all.length)]);
+    for (let i = p.length - 1; i > 0; i--){ const j = rnd(i + 1); [p[i], p[j]] = [p[j], p[i]]; } q('pw').textContent = p.join(''); };
+  q('uu').onclick = () => { q('pw').textContent = crypto.randomUUID ? crypto.randomUUID() : ([1e7] + -1e3 + -4e3 + -8e3 + -1e11).replace(/[018]/g, c => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16)); };
+  q('cp').onclick = () => copy(q('pw').textContent, q('cp')); q('go').onclick();
+}},
+
+/* ----------------------------- CALCULATORS ----------------------------- */
+{id:'age', cat:'calc', tag:'AGE', name:'Age calculator', desc:'Exact age in years, months and days, and next birthday.', render(b){
+  const today = new Date().toISOString().slice(0, 10);
+  const q = ui(b, `<div class="row"><label>Date of birth<input type="date" name="d"></label><label>Age on<input type="date" name="t" value="${today}"></label></div><div name="o"></div>`);
+  const up = () => { if (!q('d').value) return; const d = new Date(q('d').value + 'T00:00'), t = new Date((q('t').value || today) + 'T00:00');
+    if (t < d){ q('o').innerHTML = '<div class="err">The birth date is after the other date.</div>'; return; }
+    let y = t.getFullYear() - d.getFullYear(), m = t.getMonth() - d.getMonth(), dd = t.getDate() - d.getDate();
+    if (dd < 0){ m--; dd += new Date(t.getFullYear(), t.getMonth(), 0).getDate(); } if (m < 0){ y--; m += 12; }
+    const days = Math.round((t - d) / 864e5); let nb = new Date(t.getFullYear(), d.getMonth(), d.getDate()); if (nb < t) nb = new Date(t.getFullYear() + 1, d.getMonth(), d.getDate()); const left = Math.round((nb - t) / 864e5);
+    q('o').innerHTML = `<div class="big">${y} years, ${m} months, ${dd} days</div><div class="stats"><div class="stat"><b>${(y * 12 + m).toLocaleString()}</b><span>Months</span></div><div class="stat"><b>${Math.floor(days / 7).toLocaleString()}</b><span>Weeks</span></div><div class="stat"><b>${days.toLocaleString()}</b><span>Days</span></div><div class="stat"><b>${(days * 24).toLocaleString()}</b><span>Hours</span></div><div class="stat"><b>${left === 0 ? '🎉 Today' : left + ' days'}</b><span>Next birthday (${nb.toLocaleDateString(undefined, {weekday: 'long'})})</span></div></div>`; };
+  q('d').oninput = q('t').oninput = up;
+}},
+
+{id:'percentage', cat:'calc', tag:'%', name:'Percentage calculator', desc:'Percent of a number, percent change, discount and GST.', render(b){
+  const q = ui(b, `<div class="row"><label>What is<input type="number" name="a1" value="15"></label><label>% of<input type="number" name="b1" value="200"></label><div class="big" name="r1"></div></div>
+    <div class="row"><label>Number<input type="number" name="a2" value="30"></label><label>is what % of<input type="number" name="b2" value="120"></label><div class="big" name="r2"></div></div>
+    <div class="row"><label>From<input type="number" name="a3" value="80"></label><label>to<input type="number" name="b3" value="100"></label><div class="big" name="r3"></div></div>
+    <div class="row"><label>Price<input type="number" name="a4" value="999"></label><label>Discount %<input type="number" name="b4" value="20"></label><label>Tax / GST %<input type="number" name="c4" value="18"></label><div class="big" name="r4"></div></div>`);
+  const f = n => isFinite(n) ? (+n.toFixed(4)).toLocaleString() : '—';
+  const up = () => { const v = k => parseFloat(q(k).value);
+    q('r1').textContent = '= ' + f(v('a1') / 100 * v('b1')); q('r2').textContent = '= ' + f(v('a2') / v('b2') * 100) + '%';
+    const c = (v('b3') - v('a3')) / Math.abs(v('a3')) * 100; q('r3').textContent = (c >= 0 ? '↑ ' : '↓ ') + f(Math.abs(c)) + '%';
+    const after = v('a4') * (1 - v('b4') / 100); q('r4').textContent = `= ${f(after)} + tax ${f(after * v('c4') / 100)} = ${f(after * (1 + v('c4') / 100))}`; };
+  b.querySelectorAll('input').forEach(i => i.oninput = up); up();
+}},
+
+{id:'unit-converter', cat:'calc', tag:'⇄', name:'Unit converter', desc:'Length, weight, temperature, area, volume, speed, data and time.', render(b){
+  const U = {
+    Length: {mm: .001, cm: .01, m: 1, km: 1000, inch: .0254, foot: .3048, yard: .9144, mile: 1609.344, 'nautical mile': 1852},
+    Weight: {mg: 1e-6, g: .001, kg: 1, tonne: 1000, ounce: .028349523125, pound: .45359237, stone: 6.35029318},
+    Temperature: {'°C': 'c', '°F': 'f', K: 'k'},
+    Area: {'cm²': 1e-4, 'm²': 1, 'km²': 1e6, hectare: 1e4, acre: 4046.8564224, 'ft²': .09290304, 'yd²': .83612736, 'in²': .00064516},
+    Volume: {ml: .001, litre: 1, 'm³': 1000, teaspoon: .00492892, tablespoon: .0147868, cup: .236588, 'fl oz (US)': .0295735, 'gallon (US)': 3.78541, 'gallon (UK)': 4.54609},
+    Speed: {'m/s': 1, 'km/h': 1 / 3.6, mph: .44704, knot: .514444, 'ft/s': .3048},
+    Data: {bit: .125, byte: 1, KB: 1e3, MB: 1e6, GB: 1e9, TB: 1e12, KiB: 1024, MiB: 1048576, GiB: 1073741824},
+    Time: {ms: .001, second: 1, minute: 60, hour: 3600, day: 86400, week: 604800, year: 31557600}
+  };
+  const q = ui(b, `<div class="row"><label>Type<select name="k">${Object.keys(U).map(k => `<option>${k}</option>`).join('')}</select></label></div>
+    <div class="row"><label>Value<input type="number" name="v" value="1"></label><label>From<select name="f"></select></label><button class="btn ghost sm" name="sw">⇄</button><label>To<select name="t"></select></label></div><div class="big" name="o"></div><div name="all" class="hint"></div>`);
+  const toC = (v, u) => u === 'c' ? v : u === 'f' ? (v - 32) * 5 / 9 : v - 273.15, fromC = (v, u) => u === 'c' ? v : u === 'f' ? v * 9 / 5 + 32 : v + 273.15;
+  const conv = (v, f, t, k) => k === 'Temperature' ? fromC(toC(v, U[k][f]), U[k][t]) : v * U[k][f] / U[k][t];
+  const fmt = n => Math.abs(n) >= 1e-4 && Math.abs(n) < 1e12 ? (+n.toPrecision(8)).toLocaleString(undefined, {maximumFractionDigits: 8}) : n.toExponential(4);
+  const fill = () => { const ks = Object.keys(U[q('k').value]); q('f').innerHTML = q('t').innerHTML = ks.map(u => `<option>${u}</option>`).join(''); q('t').selectedIndex = Math.min(1, ks.length - 1); up(); };
+  const up = () => { const k = q('k').value, v = parseFloat(q('v').value) || 0; q('o').textContent = `${fmt(v)} ${q('f').value} = ${fmt(conv(v, q('f').value, q('t').value, k))} ${q('t').value}`;
+    q('all').innerHTML = Object.keys(U[k]).map(u => `${fmt(conv(v, q('f').value, u, k))} ${u}`).join(' · '); };
+  q('k').onchange = fill; q('v').oninput = q('f').onchange = q('t').onchange = up;
+  q('sw').onclick = () => { const a = q('f').value; q('f').value = q('t').value; q('t').value = a; up(); }; fill();
+}},
+
+{id:'emi', cat:'calc', tag:'EMI', name:'Loan EMI calculator', desc:'Monthly payment, total interest and total cost of a loan.', render(b){
+  const q = ui(b, `<div class="row"><label>Loan amount<input type="number" name="p" value="500000"></label><label>Interest % per year<input type="number" step="0.01" name="r" value="9.5"></label><label>Years<input type="number" name="n" value="5"></label></div><div name="o"></div>`);
+  const up = () => { const P = +q('p').value, r = +q('r').value / 1200, n = Math.round(+q('n').value * 12); if (!(P > 0 && n > 0)) return;
+    const emi = r ? P * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1) : P / n, tot = emi * n, f = x => Math.round(x).toLocaleString();
+    q('o').innerHTML = `<div class="big">${f(emi)} a month</div><div class="stats"><div class="stat"><b>${f(P)}</b><span>Loan</span></div><div class="stat"><b>${f(tot - P)}</b><span>Total interest</span></div><div class="stat"><b>${f(tot)}</b><span>Total you pay</span></div><div class="stat"><b>${n}</b><span>Monthly payments</span></div></div>`; };
+  b.querySelectorAll('input').forEach(i => i.oninput = up); up();
+}},
+
+/* ----------------------------- AI ----------------------------- */
+{id:'enhance-image', cat:'ai', tag:'✨', name:'Image enhancer', desc:'Upscale 2× or 4×, sharpen, fix light and colour automatically.', render(b){
+  let file, img;
+  pick(b, 'image/*', 'Choose a photo', async f => { file = f; img = await loadImg(f); });
+  const q = ui(b, `<div class="row"><label>Upscale<select name="up"><option value="1">1× (same size)</option><option value="2" selected>2×</option><option value="4">4×</option></select></label><label class="inl"><input type="checkbox" name="auto" checked> Auto light & colour</label><label>Sharpen<input type="range" name="sh" min="0" max="100" value="45"></label></div>
+    <div class="row"><label>Brightness<input type="range" name="br" min="-50" max="50" value="0"></label><label>Contrast<input type="range" name="ct" min="-50" max="50" value="0"></label><label>Colour<input type="range" name="sat" min="-50" max="80" value="10"></label></div>
+    <button class="btn" name="go">Enhance photo</button><div class="out" name="out"></div>`);
+  q('go').onclick = () => run(q('out'), async say => {
+    need(img); let k = +q('up').value; const maxPx = 36e6; while (k > 1 && img.naturalWidth * k * img.naturalHeight * k > maxPx) k /= 2;
+    const W = Math.round(img.naturalWidth * k), H = Math.round(img.naturalHeight * k), c = document.createElement('canvas'); c.width = W; c.height = H;
+    const x = c.getContext('2d'); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
+    if (k >= 4){ const m = document.createElement('canvas'); m.width = img.naturalWidth * 2; m.height = img.naturalHeight * 2; const mx = m.getContext('2d'); mx.imageSmoothingQuality = 'high'; mx.drawImage(img, 0, 0, m.width, m.height); x.drawImage(m, 0, 0, W, H); } else x.drawImage(img, 0, 0, W, H);
+    say('Improving light and colour…'); await tick();
+    const id = x.getImageData(0, 0, W, H), d = id.data, n = d.length;
+    let lo = [0, 0, 0], hi = [255, 255, 255];
+    if (q('auto').checked){ const hist = [new Uint32Array(256), new Uint32Array(256), new Uint32Array(256)]; for (let i = 0; i < n; i += 16) for (let c2 = 0; c2 < 3; c2++) hist[c2][d[i + c2]]++;
+      const tot = n / 16, cut = tot * .005; for (let c2 = 0; c2 < 3; c2++){ let s = 0, a = 0; while (a < 255 && (s += hist[c2][a]) < cut) a++; s = 0; let z = 255; while (z > 0 && (s += hist[c2][z]) < cut) z--; if (z - a > 30){ lo[c2] = a; hi[c2] = z; } } }
+    const br = +q('br').value * 2, ct = (+q('ct').value + 50) / 50, sat = 1 + q('sat').value / 100;
+    const lut = [0, 1, 2].map(c2 => { const t = new Uint8ClampedArray(256); for (let v = 0; v < 256; v++){ let y = (v - lo[c2]) * 255 / (hi[c2] - lo[c2]); y = (y - 128) * ct + 128 + br; t[v] = y; } return t; });
+    for (let i = 0; i < n; i += 4){ let r = lut[0][d[i]], g = lut[1][d[i+1]], bb = lut[2][d[i+2]]; const l = .299 * r + .587 * g + .114 * bb; d[i] = l + (r - l) * sat; d[i+1] = l + (g - l) * sat; d[i+2] = l + (bb - l) * sat; }
+    const a = +q('sh').value / 100 * (k > 1 ? 1.2 : .8);
+    if (a > 0){ say('Sharpening…'); await tick(); const s = new Uint8ClampedArray(d);
+      for (let y = 1; y < H - 1; y++) for (let xx = 1; xx < W - 1; xx++){ const i = (y * W + xx) * 4; for (let c2 = 0; c2 < 3; c2++){ const v = s[i + c2]; d[i + c2] = v + a * (4 * v - s[i - 4 + c2] - s[i + 4 + c2] - s[i - W * 4 + c2] - s[i + W * 4 + c2]); } } }
+    x.putImageData(id, 0, 0);
+    result(q('out'), await canvasBlob(c, file.type === 'image/png' ? 'image/png' : 'image/jpeg', .93), `${base(file.name)}-enhanced-${W}x${H}.${file.type === 'image/png' ? 'png' : 'jpg'}`);
+  }, q('go'));
+}},
+
+{id:'ai-writer', cat:'ai', tag:'✍', name:'AI writing helper', desc:'Fix grammar, rewrite, shorten, change tone, or summarise text.', render(b){
+  const q = ui(b, `<textarea name="t" placeholder="Paste your text here…"></textarea>
+    <div class="row" name="ai"></div><div class="row"><button class="btn ghost sm" name="clean">Quick clean-up (no AI)</button><button class="btn ghost sm" name="rep">Readability report (no AI)</button><button class="btn ghost sm" name="cp">Copy</button></div>
+    <div name="keybox" class="hint"></div><div class="out" name="out"></div>`);
+  const A = {'Fix grammar': 'Fix spelling, grammar and punctuation. Keep the meaning and tone.', 'Improve': 'Rewrite to be clearer and more engaging. Keep the meaning.', 'Shorter': 'Make this about half as long. Keep the key points.', 'Longer': 'Expand this with more detail and examples.', 'Formal': 'Rewrite in a formal, professional tone.', 'Friendly': 'Rewrite in a warm, friendly tone.', 'Simple words': 'Rewrite using simple, easy words.', 'Summarise': 'Summarise in 3 to 5 bullet points.', 'Caption': 'Write 3 short social media captions with a few hashtags based on this.'};
+  Object.entries(A).forEach(([k, inst]) => { const bt = h(`<button class="btn sm">${k}</button>`); bt.onclick = () => run(q('out'), async () => {
+    const t = q('t').value.trim(); need(t, 'Please paste some text first.');
+    const r = await askAI(`${inst}\nReply with only the new text, in the same language as the original.\n\n<text>\n${t}\n</text>`);
+    textResult(q('out'), r.trim(), 'text.txt'); }, bt); q('ai').append(bt); });
+  if (!SITE.aiEndpoint){ q('keybox').innerHTML = `AI buttons need a connection. <a href="#" name="setkey">${getKey() ? 'Change' : 'Add'} your Anthropic API key</a> (kept only until you close this tab, never sent to us).`;
+    q('setkey').onclick = e => { e.preventDefault(); const k = prompt('Paste your Anthropic API key (starts with sk-ant-). Leave empty to remove.', getKey()); if (k === null) return; try { k.trim() ? sessionStorage.setItem('doxforest_ai_key', k.trim()) : sessionStorage.removeItem('doxforest_ai_key'); } catch (err) {} q('setkey').textContent = k.trim() ? 'Change your Anthropic API key' : 'Add your Anthropic API key'; }; }
+  q('clean').onclick = () => { q('t').value = q('t').value.replace(/[ \t]+/g, ' ').replace(/ +([,.;:!?])/g, '$1').replace(/([,;!?])(?=\p{L})/gu, '$1 ').replace(/\.(?=[A-Z][a-z])/g, '. ').replace(/\b(\w+)\s+\1\b/gi, '$1').replace(/\bi\b/g, 'I').replace(/(^|[.!?]\s+|\n\s*)(\p{Ll})/gu, (m, a, c) => a + c.toUpperCase()).trim(); };
+  q('rep').onclick = () => { const t = q('t').value, sents = t.split(/(?<=[.!?])\s+/).filter(s => s.trim()), words = t.match(/[A-Za-z']+/g) || [];
+    if (!words.length){ q('out').innerHTML = '<div class="err">Please paste some text first.</div>'; return; }
+    const syl = w => { w = w.toLowerCase().replace(/[^a-z]/g, ''); if (w.length <= 3) return 1; w = w.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, '').replace(/^y/, ''); const m = w.match(/[aeiouy]{1,2}/g); return m ? m.length : 1; };
+    const sy = words.reduce((s, w) => s + syl(w), 0), fre = 206.835 - 1.015 * (words.length / Math.max(1, sents.length)) - 84.6 * (sy / words.length);
+    const long = sents.filter(s => s.split(/\s+/).length > 25), passive = (t.match(/\b(is|are|was|were|be|been|being)\s+\w+ed\b/gi) || []).length, fill = (t.match(/\b(very|really|just|actually|basically|literally|quite)\b/gi) || []).length;
+    const lvl = fre >= 70 ? 'Easy' : fre >= 50 ? 'Medium' : fre >= 30 ? 'Hard' : 'Very hard';
+    q('out').innerHTML = `<div class="stats"><div class="stat"><b>${Math.round(fre)}</b><span>Reading ease (${lvl})</span></div><div class="stat"><b>${long.length}</b><span>Long sentences (25+ words)</span></div><div class="stat"><b>${passive}</b><span>Possible passive voice</span></div><div class="stat"><b>${fill}</b><span>Filler words</span></div></div>${long.length ? '<p class="hint"><b>Try splitting:</b> ' + long.slice(0, 3).map(s => esc(s.slice(0, 120)) + '…').join('<br>') + '</p>' : ''}`; };
+  q('cp').onclick = () => copy(q('t').value, q('cp'));
+}},
+
+{id:'ocr', cat:'ai', tag:'OCR', name:'OCR – image to text', desc:'Read the text from a photo, screenshot or scanned PDF.', render(b){
+  let file; pick(b, 'image/*,.pdf,application/pdf', 'Choose an image or PDF', f => file = f);
+  const q = ui(b, `<div class="row"><label>Language<select name="l"><option value="eng">English</option><option value="eng+hin">English + Hindi</option><option value="hin">Hindi</option><option value="jpn">Japanese</option><option value="eng+jpn">English + Japanese</option><option value="spa">Spanish</option><option value="fra">French</option><option value="deu">German</option><option value="ara">Arabic</option><option value="chi_sim">Chinese (simplified)</option></select></label></div>
+    <p class="hint">The first time, the language data downloads (a few MB). PDFs: the first 20 pages are read.</p><button class="btn" name="go">Read text</button><div class="out" name="out"></div>`);
+  q('go').onclick = () => run(q('out'), async say => {
+    need(file); await lib.tess(); let pages = [file];
+    if (/pdf$/i.test(file.name) || file.type === 'application/pdf'){ const d = await openPdf(file); pages = []; for (let i = 1; i <= Math.min(20, d.numPages); i++){ say(`Preparing page ${i}…`); pages.push((await renderPage(d, i, 2)).c); } }
+    let cur = 0; const w = await Tesseract.createWorker(q('l').value, 1, {logger: m => { if (m.status === 'recognizing text') say(`Reading page ${cur + 1} of ${pages.length}… ${Math.round(m.progress * 100)}%`); else say(m.status + '…'); }});
+    const texts = []; for (; cur < pages.length; cur++){ const r = await w.recognize(pages[cur]); texts.push(r.data.text); }
+    await w.terminate(); const all = texts.join(pages.length > 1 ? '\n\n----- next page -----\n\n' : '').trim();
+    if (!all) throw new Error('No text was found. Try a clearer picture or another language.');
+    textResult(q('out'), all, base(file.name) + '.txt');
+  }, q('go'));
+}}
+];
+
+/* ========================= SIGN-IN (Google) ========================= */
+const AUTH = {user: null}; let supa = null, pending = null, gsiReady = null;
+const authOn = () => !!SITE.googleClientId;
+const CONSENT_VERSION = '2026-12-14';
+const MKT_TEXT = 'Yes, send me occasional emails about new tools and offers. I can unsubscribe any time.';
+function consentNow(){ return {terms_accepted: true, terms_version: CONSENT_VERSION, marketing_opt_in: $('#c-mkt').checked, marketing_consent_text: $('#c-mkt').checked ? MKT_TEXT : null, consent_at: new Date().toISOString()}; }
+const mustSignIn = () => authOn() && !AUTH.user;
+function lockNote(){ return mustSignIn() ? '<span class="lockhint" data-lock>🔒 Free Google sign-in needed to download.</span>' : ''; }
+const fromSupa = u => u && ({name: u.user_metadata.full_name || u.user_metadata.name || u.email, email: u.email, picture: u.user_metadata.avatar_url || u.user_metadata.picture});
+function setUser(u){
+  AUTH.user = u || null; const a = $('#acct');
+  if (!authOn()){ a.innerHTML = ''; return; }
+  if (AUTH.user){ a.innerHTML = `${AUTH.user.picture ? `<img src="${esc(AUTH.user.picture)}" alt="" referrerpolicy="no-referrer">` : ''}<span class="nm">${esc(AUTH.user.name || AUTH.user.email)}</span><button class="hbtn dark" id="signout">Sign out</button>`; $('#signout').onclick = signOut; document.querySelectorAll('[data-lock]').forEach(x => x.remove()); }
+  else { a.innerHTML = '<button class="hbtn" id="signin">Sign in</button>'; $('#signin').onclick = () => openAuth(); }
+}
+let rawNonce = '';
+const rnd = () => [...crypto.getRandomValues(new Uint8Array(24))].map(x => x.toString(16).padStart(2, '0')).join('');
+async function loadGsi(){
+  await (gsiReady = gsiReady || loadScript(CDN.gsi));
+  // a fresh one-time code (nonce) each time stops a stolen sign-in token being reused
+  rawNonce = rnd(); const hashed = supa ? await sha256Hex(new TextEncoder().encode(rawNonce)) : rawNonce;
+  google.accounts.id.initialize({client_id: SITE.googleClientId, callback: onGoogle, auto_select: false, cancel_on_tap_outside: true, nonce: hashed, use_fedcm_for_prompt: true});
+}
+const b64u = t => Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - t.length % 4) % 4)), c => c.charCodeAt(0));
+async function checkGoogleToken(tok){
+  const [h64, p64, s64] = tok.split('.'); if (!s64) throw new Error('Bad sign-in token.');
+  const head = JSON.parse(new TextDecoder().decode(b64u(h64))), p = JSON.parse(new TextDecoder().decode(b64u(p64))), now = Date.now() / 1000;
+  if (p.aud !== SITE.googleClientId) throw new Error('This sign-in was made for another website.');
+  if (!['accounts.google.com', 'https://accounts.google.com'].includes(p.iss)) throw new Error('This sign-in did not come from Google.');
+  if (!(p.exp > now - 60) || (p.iat && p.iat > now + 300)) throw new Error('This sign-in has expired. Please try again.');
+  if (!supa && p.nonce !== rawNonce) throw new Error('This sign-in could not be checked. Please try again.');
+  if (p.email_verified === false) throw new Error('Please verify your Google email first.');
+  if (!supa){ // check Google's cryptographic signature on the token
+    let keys = null; try { keys = (await (await fetch('https://www.googleapis.com/oauth2/v3/certs')).json()).keys; } catch (e) { console.warn('Could not fetch Google keys', e); }
+    if (keys){ const jwk = keys.find(k => k.kid === head.kid); if (!jwk) throw new Error('This sign-in could not be checked. Please try again.');
+      const key = await crypto.subtle.importKey('jwk', jwk, {name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256'}, false, ['verify']);
+      if (!await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, b64u(s64), new TextEncoder().encode(h64 + '.' + p64))) throw new Error('This sign-in token is not genuine.'); }
+  }
+  return p;
+}
+async function onGoogle(resp){
+  const m = $('#authmsg'); m.hidden = true;
+  try {
+    if (!$('#c-terms').checked) throw new Error('Please tick the box to agree to the Terms and Privacy Policy first.');
+    const p = await checkGoogleToken(resp.credential), consent = consentNow();
+    try { localStorage.setItem('doxforest_consent', JSON.stringify(consent)); } catch (e) {}
+    if (supa){ const {data, error} = await supa.auth.signInWithIdToken({provider: 'google', token: resp.credential, nonce: rawNonce}); if (error) throw error;
+      try { await supa.auth.updateUser({data: consent}); } catch (e) { console.warn('Could not save consent', e); }
+      setUser(fromSupa(data.user)); }
+    else { const u = {name: p.name, email: p.email, picture: p.picture, consent, exp: Math.floor(Date.now() / 1000) + 30 * 86400}; try { localStorage.setItem('doxforest_user', JSON.stringify(u)); } catch (e) {} setUser(u); }
+    closeAuth();
+    if (pending){ const el = pending; pending = null; setTimeout(() => el.click(), 150); }
+  } catch (e) { console.error(e); m.textContent = 'Sign-in did not work: ' + (e.message || e); m.hidden = false; }
+}
+async function openAuth(){
+  $('#auth').hidden = false; $('#authmsg').hidden = true; $('#c-terms').checked = false; $('#c-mkt').checked = false; $('#gcover').hidden = false; const g = $('#gbtn'); g.innerHTML = '<div class="busy"><i></i><span>Loading Google sign-in…</span></div>';
+  try { if (!window.isSecureContext) throw new Error('insecure'); await loadGsi(); g.innerHTML = ''; google.accounts.id.renderButton(g, {theme: 'outline', size: 'large', text: 'continue_with', shape: 'pill', width: 280}); }
+  catch (e) { g.innerHTML = ''; $('#authmsg').textContent = 'Google sign-in could not load. Check your internet or turn off blockers, then try again.'; $('#authmsg').hidden = false; }
+}
+function closeAuth(){ $('#auth').hidden = true; }
+async function signOut(){
+  try { if (supa) await supa.auth.signOut(); localStorage.removeItem('doxforest_user'); } catch (e) {}
+  if (window.google && google.accounts) google.accounts.id.disableAutoSelect();
+  setUser(null);
+}
+async function initAuth(){
+  if (!authOn()) return setUser(null);
+  setUser(null);
+  if (SITE.supabaseUrl && SITE.supabaseAnonKey){
+    try { await loadScript(CDN.supabase); supa = supabase.createClient(SITE.supabaseUrl, SITE.supabaseAnonKey, {auth: {persistSession: true, storageKey: 'doxforest-auth'}});
+      const {data} = await supa.auth.getSession(); setUser(data.session && fromSupa(data.session.user));
+      supa.auth.onAuthStateChange((ev, ses) => setUser(ses && fromSupa(ses.user)));
+    } catch (e) { console.warn('Supabase not available', e); supa = null; }
+  } else { try { const u = JSON.parse(localStorage.getItem('doxforest_user') || 'null'); if (u && u.exp * 1000 > Date.now()) setUser(u); } catch (e) {} }
+}
+// Every download (a[download] or a button with data-dl) asks for sign-in first.
+document.addEventListener('click', e => {
+  const el = e.target.closest('a[download],[data-dl]'); if (!el || !mustSignIn()) return;
+  e.preventDefault(); e.stopImmediatePropagation(); pending = el; openAuth();
+}, true);
+$('#c-terms').onchange = () => { $('#gcover').hidden = $('#c-terms').checked; };
+$('#auth').addEventListener('click', e => { const a = e.target.closest('a[href="#privacy"],a[href="#terms"]'); if (a){ e.preventDefault(); e.stopPropagation(); window.open(location.pathname + a.getAttribute('href'), '_blank', 'noopener'); } }, true);
+$('#aclose').onclick = () => { pending = null; closeAuth(); };
+$('#auth').onclick = e => { if (e.target.id === 'auth'){ pending = null; closeAuth(); } };
+
+/* ========================= ADS (Google AdSense) ========================= */
+let adsLoaded = false;
+function fillAds(root = document){
+  if (!SITE.adsenseClient || !SITE.adsenseSlot) return;
+  if (!adsLoaded){ adsLoaded = true; const sc = document.createElement('script'); sc.async = true; sc.crossOrigin = 'anonymous'; sc.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(SITE.adsenseClient); document.head.appendChild(sc); }
+  root.querySelectorAll('[data-ad]').forEach(w => {
+    w.innerHTML = `<small>Advertisement</small><ins class="adsbygoogle" style="display:block" data-ad-client="${esc(SITE.adsenseClient)}" data-ad-slot="${esc(SITE.adsenseSlot)}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;
+    try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+  });
+}
+
+/* ========================= PRIVACY & TERMS ========================= */
+const PAGES = {
+  privacy: ['Privacy Policy', `Last updated: ${SITE.updated}`, () => `<div class="doc">
+    <p>${esc(SITE.name)} is run by ${esc(SITE.owner)}. Contact: <a href="mailto:${esc(SITE.support)}">${esc(SITE.support)}</a>.</p>
+    <h3>Your files</h3><p>Our tools work inside your own browser. Your files are not uploaded to our servers and we cannot see them. Some tools download free helper programs (for example the AI background remover or OCR language data) from public content networks; your files are not sent to them.</p>
+    <h3>Google sign-in</h3><p>To download a result you sign in with Google. We receive only your name, email address and profile picture from Google. We use them to show that you are signed in${SITE.supabaseUrl ? ' and keep a list of accounts, stored with our provider Supabase' : ''}. We never sell or share your email.</p>
+    <h3>Emails</h3><p>We only send you news and offers if you ticked the optional box when signing in. We record that you agreed and when. You can unsubscribe from any email or by writing to us.</p>
+    <h3>AI writing</h3><p>If you use the AI writing helper, the text you choose is sent to the AI provider (Anthropic) to create the answer.</p>
+    <h3>Ads and cookies</h3><p>We may show ads from Google AdSense. Google and its partners use cookies to show ads based on your visits to this and other websites. You can turn off personalised ads at <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google Ads Settings</a>. Learn more at <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses data</a>.</p>
+    <h3>Your choices</h3><p>You can sign out at any time. To delete your account details, email us and we will remove them within 30 days.</p></div>`],
+  terms: ['Terms of Use', `Last updated: ${SITE.updated}`, () => `<div class="doc">
+    <p>By using ${esc(SITE.name)} you agree to these terms.</p>
+    <h3>Use</h3><p>The tools are free for personal and business use. Only use files you have the right to use. Do not use the site for anything illegal.</p>
+    <h3>No guarantee</h3><p>We work hard to make the tools correct, but they are provided "as is". Always keep a copy of your original files. We are not responsible for any loss caused by using the tools.</p>
+    <h3>Signatures</h3><p>The Sign PDF tool adds a picture of your signature. It is not a certified digital signature.</p>
+    <h3>Changes</h3><p>We may change the tools or these terms. Questions: <a href="mailto:${esc(SITE.support)}">${esc(SITE.support)}</a>.</p></div>`]
+};
+
+/* ========================= PAGE ========================= */
+let cat = 'all';
+function cardHTML(t){ return `<button class="card" data-id="${t.id}"><div class="badge" style="background:${catColor(t.cat)}">${t.tag}</div><h3>${esc(t.name)}</h3><p>${esc(t.desc)}</p></button>`; }
+function draw(){
+  const s = $('#q').value.trim().toLowerCase();
+  const match = t => (cat === 'all' || t.cat === cat) && (!s || (t.name + ' ' + t.desc + ' ' + t.cat).toLowerCase().includes(s));
+  const html = CATS.map(([id, name, col]) => { const ts = TOOLS.filter(t => t.cat === id && match(t)); return ts.length ? `<section class="cat" id="cat-${id}"><h2><span class="badge" style="background:${col};min-width:14px;height:14px;margin:0;border-radius:4px"></span>${name} tools</h2><div class="grid">${ts.map(cardHTML).join('')}</div></section>` : ''; }).join('');
+  $('#list').innerHTML = html || '<p class="empty">No tool found. Try another word.</p>';
+}
+function openTool(id, push = true){
+  const t = TOOLS.find(x => x.id === id), pgx = PAGES[id]; if (!t && !pgx) return;
+  closeAuth(); const body = $('#pbody'); body.innerHTML = '';
+  if (t){ $('#ptitle').textContent = t.name; $('#pdesc').textContent = t.desc; t.render(body); }
+  else { $('#ptitle').textContent = pgx[0]; $('#pdesc').textContent = pgx[1]; body.innerHTML = pgx[2](); }
+  $('#panel .adwrap').innerHTML = ''; if (t) fillAds($('#panel .sheet'));
+  $('#panel').hidden = false; const tt = t || {name: pgx[0]}; document.body.classList.add('lock'); document.title = `${tt.name} – ${SITE.name}`;
+  if (push && location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+}
+function closeTool(push = true){
+  $('#panel').hidden = true; $('#pbody').innerHTML = ''; document.body.classList.remove('lock'); document.title = `${SITE.name} – free PDF, e-signature, image, video and audio tools`;
+  if (push && location.hash) history.pushState(null, '', location.pathname + location.search);
+}
+$('#chips').innerHTML = [['all', 'All tools']].concat(CATS).map(([id, n]) => `<button class="chip${id === 'all' ? ' on' : ''}" data-c="${id}">${n}</button>`).join('');
+$('#nav').innerHTML = CATS.map(([id, n]) => `<a href="#cat-${id}" data-c="${id}">${n}</a>`).join('');
+$('#chips').onclick = e => { const c = e.target.dataset.c; if (!c) return; cat = c; document.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x.dataset.c === c)); draw(); };
+$('#nav').onclick = e => { const c = e.target.dataset.c; if (!c) return; e.preventDefault(); cat = 'all'; $('#q').value = ''; document.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x.dataset.c === 'all')); draw(); const el = document.getElementById('cat-' + c); if (el) window.scrollTo({top: el.offsetTop - 70, behavior: 'smooth'}); };
+$('#list').onclick = e => { const c = e.target.closest('.card'); if (c) openTool(c.dataset.id); };
+$('#q').oninput = draw;
+$('#close').onclick = () => closeTool();
+$('#panel').onclick = e => { if (e.target.id === 'panel') closeTool(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#panel').hidden) closeTool(); });
+$('#brand').onclick = e => { e.preventDefault(); closeTool(); window.scrollTo(0, 0); };
+window.addEventListener('popstate', () => { const id = location.hash.slice(1); if (TOOLS.some(t => t.id === id) || PAGES[id]) openTool(id, false); else closeTool(false); });
+$('#foot').innerHTML = `© ${new Date().getFullYear()} ${esc(SITE.name)} · ${TOOLS.length} free tools · Files never leave your device · <a href="#privacy">Privacy</a> · <a href="#terms">Terms</a> · <a href="mailto:${esc(SITE.support)}">Contact</a>`;
+document.addEventListener('click', e => { const a = e.target.closest('a[href="#privacy"],a[href="#terms"]'); if (a){ e.preventDefault(); openTool(a.getAttribute('href').slice(1)); } });
+draw();
+initAuth();
+fillAds($('main'));
+{ const id = location.hash.slice(1); if (TOOLS.some(t => t.id === id) || PAGES[id]) openTool(id, false); }
+</script>
+</body>
+</html>
